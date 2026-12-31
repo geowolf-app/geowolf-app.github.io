@@ -268,9 +268,11 @@
 
     async function loginGoogle() {
       document.getElementById("login-err").textContent = "";
+      const isNativeAndroid = navigator.userAgent.includes("GeoWolfAdminAndroid");
+      const redirectTo = isNativeAndroid ? "geowolfadmin://callback" : (window.location.origin + "/admin/");
       const { error } = await sb.auth.signInWithOAuth({
         provider: "google",
-        options: { redirectTo: window.location.origin + "/admin/" }
+        options: { redirectTo }
       });
       if (error) document.getElementById("login-err").textContent = error.message;
     }
