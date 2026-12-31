@@ -358,7 +358,6 @@ async function submitAcademicVerification(e) {
       headers: {
         apikey: sbKey,
         "Content-Type": file.type || "application/octet-stream",
-        "x-upsert": "true",
       },
       body: file,
     });
