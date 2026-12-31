@@ -361,7 +361,10 @@ async function submitAcademicVerification(e) {
       },
       body: file,
     });
-    if (!upRes.ok) throw new Error("No se pudo subir la foto de credencial.");
+    if (!upRes.ok) {
+      const errTxt = await upRes.text().catch(() => "");
+      throw new Error(`Storage ${upRes.status}: ${errTxt.slice(0, 120) || "Error al subir"}`);
+    }
 
     const dbRes = await fetch(`${sbUrl}/rest/v1/academic_requests`, {
       method: "POST",
