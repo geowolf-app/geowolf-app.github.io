@@ -1,7 +1,7 @@
 // Configuración central de enlaces de GeoWolf Web ($0/mes)
 // Actualiza estas URLs en cuanto tengas tus enlaces de Lemon Squeezy y GitHub Releases.
 window.GEOWOLF_CONFIG = {
-  downloadWindowsUrl: "https://github.com/geowolf-app/releases/releases/latest/download/GeoWolf_Setup_v2.0.8.exe",
+  downloadWindowsUrl: "https://github.com/geowolf-app/releases/releases/latest/download/GeoWolf_Setup_v2.0.9.exe",
   checkoutAcademicMonthly: "#comprar-academico-mensual",
   checkoutAcademicYearly: "#comprar-academico-anual",
   checkoutProMonthly: "https://buy.stripe.com/fZucN7gHT1Dogpf2jg7kc04",
