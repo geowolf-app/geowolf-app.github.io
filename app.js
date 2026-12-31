@@ -105,7 +105,7 @@ function updateCalculator() {
   document.querySelectorAll(".calc-check:checked").forEach((cb) => {
     oldTotal += Number(cb.dataset.price || 0);
   });
-  const gwPrice = 690;
+  const gwPrice = 799;
   document.getElementById("calc-old").textContent = `$${oldTotal.toLocaleString("en-US")} USD`;
   const savePct = oldTotal > gwPrice ? Math.round(((oldTotal - gwPrice) / oldTotal) * 100) : 0;
   document.getElementById("calc-save").textContent =
@@ -123,11 +123,11 @@ function setBilling(mode) {
   const btnPro = document.getElementById("btn-pro");
   if (mode === "monthly") {
     pAcad.innerHTML = `$19 <span>USD / mes</span>`;
-    pPro.innerHTML = `$79 <span>USD / mes</span>`;
+    pPro.innerHTML = `$99 <span>USD / mes</span>`;
     btnPro.href = cfg.checkoutProMonthly || "#";
   } else {
     pAcad.innerHTML = `$99 <span>USD / año</span>`;
-    pPro.innerHTML = `$690 <span>USD / año</span>`;
+    pPro.innerHTML = `$799 <span>USD / año</span>`;
     btnPro.href = cfg.checkoutProYearly || "#";
   }
 }
