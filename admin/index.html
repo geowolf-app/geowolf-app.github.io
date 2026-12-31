@@ -342,6 +342,12 @@
       catch { return iso; }
     }
 
+    function waUrl(phone, text) {
+      const digits = String(phone || "").replace(/\D/g, "");
+      if (!digits) return "";
+      return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+    }
+
     function renderBeta() {
       const items = stateData.beta_requests || [];
       document.getElementById("cnt-beta-lbl").textContent = `${items.length} registro(s)`;
@@ -350,12 +356,17 @@
         el.innerHTML = `<div class="card"><div class="card-sub">Aún no hay solicitudes Beta Tester. Cuando alguien llene el formulario en geowolf-app.github.io aparecerá aquí al instante.</div></div>`;
         return;
       }
-      el.innerHTML = items.map((r) => `
+      el.innerHTML = items.map((r) => {
+        const waBeta = waUrl(
+          r.phone,
+          `¡Hola ${r.full_name}! Ya autorizamos tu acceso Beta Tester a GeoWolf. Descárgalo en https://geowolf-app.github.io/ e inicia sesión con Google usando ${r.email}. Cualquier bug o sugerencia me escribes por aquí.`
+        );
+        return `
         <div class="card">
           <div class="card-top">
             <div>
               <div class="card-title">${esc(r.full_name)}</div>
-              <div class="card-sub">${esc(r.email)}</div>
+              <div class="card-sub">${esc(r.email)}${r.phone ? ` · 📱 ${esc(r.phone)}` : ""}</div>
             </div>
             <span class="pill pill-${esc(r.status)}">${esc(r.status)}</span>
           </div>
@@ -364,13 +375,15 @@
             Módulos: ${esc(r.modules || "Todos")}<br/>
             Fecha: ${fmtDate(r.created_at)}
           </div>
-          ${r.status === "pending" ? `
-            <div class="card-actions">
+          <div class="card-actions">
+            ${r.status === "pending" ? `
               <button class="btn btn-green btn-sm" onclick="approveBeta('${esc(r.id)}','${esc(r.email)}')">✓ Autorizar y dar acceso</button>
               <button class="btn btn-red btn-sm" onclick="rejectBeta('${esc(r.id)}')">Rechazar</button>
-            </div>` : ""}
-        </div>
-      `).join("");
+            ` : ""}
+            ${waBeta ? `<a class="btn btn-sm" href="${waBeta}" target="_blank" style="text-decoration:none;">💬 WhatsApp</a>` : ""}
+          </div>
+        </div>`;
+      }).join("");
     }
 
     function renderAcademic() {
@@ -381,12 +394,17 @@
         el.innerHTML = `<div class="card"><div class="card-sub">Sin credenciales escolares pendientes.</div></div>`;
         return;
       }
-      el.innerHTML = items.map((r) => `
+      el.innerHTML = items.map((r) => {
+        const waAcad = waUrl(
+          r.phone,
+          `¡Hola ${r.full_name}! Tu credencial escolar fue aprobada para GeoWolf Académico.\n\nActiva tu plan aquí:\n• Anual ($99 USD/año): https://buy.stripe.com/cNi8wRajveqa5KB6zw7kc03\n• Mensual ($19 USD/mes): https://buy.stripe.com/eVqaEZ0IVbdY5KBaPM7kc02\n\nDespués inicia sesión en GeoWolf con ${r.email}.`
+        );
+        return `
         <div class="card">
           <div class="card-top">
             <div>
               <div class="card-title">${esc(r.full_name)}</div>
-              <div class="card-sub">${esc(r.email)}</div>
+              <div class="card-sub">${esc(r.email)}${r.phone ? ` · 📱 ${esc(r.phone)}` : ""}</div>
             </div>
             <span class="pill pill-${esc(r.status)}">${esc(r.status)}</span>
           </div>
@@ -399,9 +417,10 @@
             ` : `
               <button class="btn btn-sm" onclick="copyAcademicLink('${esc(r.email)}')">Copiar link Académico</button>
             `}
+            ${waAcad ? `<a class="btn btn-sm" href="${waAcad}" target="_blank" style="text-decoration:none;">💬 WhatsApp</a>` : ""}
           </div>
-        </div>
-      `).join("");
+        </div>`;
+      }).join("");
     }
 
     function renderSales() {

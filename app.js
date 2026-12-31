@@ -152,6 +152,7 @@ async function submitBetaRequest(e) {
 
   const name = document.getElementById("b-name").value.trim();
   const email = document.getElementById("b-email").value.trim().toLowerCase();
+  const phone = (document.getElementById("b-phone")?.value || "").trim();
   const role = document.getElementById("b-role").value;
   const mods = Array.from(document.querySelectorAll('input[name="b-mod"]:checked')).map((el) => el.value);
   const modStr = mods.join(", ") || "Todos";
@@ -177,6 +178,7 @@ async function submitBetaRequest(e) {
       body: JSON.stringify({
         full_name: name,
         email,
+        phone,
         role,
         modules: modStr,
         committed: true,
@@ -189,7 +191,7 @@ async function submitBetaRequest(e) {
     fetch(`${sbUrl}/functions/v1/public-notify`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ kind: "beta", name, email, extra: `${role} · ${modStr}` }),
+      body: JSON.stringify({ kind: "beta", name, email, extra: `Tel: ${phone || "—"} · ${role} · ${modStr}` }),
     }).catch(() => {});
 
     st.style.color = "#15803d";
@@ -325,6 +327,7 @@ async function submitAcademicVerification(e) {
 
   const name = document.getElementById("a-name").value.trim();
   const email = document.getElementById("a-email").value.trim().toLowerCase();
+  const phone = (document.getElementById("a-phone")?.value || "").trim();
   const inst = document.getElementById("a-inst").value.trim();
   const fileInput = document.getElementById("a-file");
   const file = fileInput && fileInput.files ? fileInput.files[0] : null;
@@ -371,6 +374,7 @@ async function submitAcademicVerification(e) {
       body: JSON.stringify({
         full_name: name,
         email,
+        phone,
         institution: inst,
         credential_path: objectPath,
         status: "pending",
@@ -382,7 +386,7 @@ async function submitAcademicVerification(e) {
     fetch(`${sbUrl}/functions/v1/public-notify`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ kind: "academic", name, email, extra: inst }),
+      body: JSON.stringify({ kind: "academic", name, email, extra: `${inst} · Tel: ${phone || "—"}` }),
     }).catch(() => {});
 
     statusEl.style.color = "#15803d";
