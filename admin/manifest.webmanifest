@@ -1,0 +1,25 @@
+{
+  "name": "GeoWolf Admin",
+  "short_name": "GeoWolf Admin",
+  "description": "Panel móvil de gestión de negocio, autorizaciones Beta, credenciales académicas y ventas de GeoWolf.",
+  "start_url": "/admin/",
+  "scope": "/admin/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0F14",
+  "theme_color": "#0B0F14",
+  "icons": [
+    {
+      "src": "../assets/geowolf_logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "../assets/geowolf_logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -151,66 +151,58 @@ async function submitBetaRequest(e) {
   }
 
   const name = document.getElementById("b-name").value.trim();
-  const email = document.getElementById("b-email").value.trim();
-  const midEl = document.getElementById("b-mid");
-  const mid = midEl ? (midEl.value.trim() || "Activación por cuenta Google/Correo") : "Activación por cuenta Google/Correo";
+  const email = document.getElementById("b-email").value.trim().toLowerCase();
   const role = document.getElementById("b-role").value;
   const mods = Array.from(document.querySelectorAll('input[name="b-mod"]:checked')).map((el) => el.value);
-  const commitmentText =
-    "ACEPTADO: Estoy consciente de que es necesaria mi participación activa en la identificación y reporte de errores, bugs y mejoras de GeoWolf.";
+  const modStr = mods.join(", ") || "Todos";
 
-  const payload = {
-    nombre: name,
-    correo: email,
-    perfil: role,
-    modulos: mods.join(", ") || "Todos",
-    machine_id: mid,
-    compromiso_beta: commitmentText,
-    version: cfg.version || "2.0",
-  };
+  const sbUrl = (cfg.supabaseUrl || "https://asscdubjypvvfktmunki.supabase.co").replace(/\/$/, "");
+  const sbKey = cfg.supabaseAnonKey || "sb_publishable_q0hL1GSSr0wnEBT0bhHC3g_Ja5j2Q5Q";
+  const btn = document.getElementById("beta-submit-btn");
+  const st = document.getElementById("beta-status");
+  btn.disabled = true;
+  btn.textContent = "Enviando solicitud…";
+  st.style.display = "block";
+  st.style.color = "#0284c7";
+  st.textContent = "Registrando tu solicitud de Beta Tester…";
 
-  if (cfg.betaFormEndpoint) {
-    const btn = document.getElementById("beta-submit-btn");
-    const st = document.getElementById("beta-status");
-    btn.disabled = true;
-    btn.textContent = "Enviando…";
-    try {
-      const resp = await fetch(cfg.betaFormEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if (resp.ok) {
-        st.style.display = "block";
-        st.textContent = "✓ Solicitud enviada con éxito. Revisaremos tus datos y te contactaremos por correo.";
-        document.getElementById("beta-form").reset();
-        setTimeout(() => closeBetaModal(), 2400);
-        return;
-      }
-    } catch (_err) {
-      // Fallback a correo/WhatsApp
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "Aceptar compromiso y enviar";
-    }
+  try {
+    const dbRes = await fetch(`${sbUrl}/rest/v1/beta_requests`, {
+      method: "POST",
+      headers: {
+        apikey: sbKey,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify({
+        full_name: name,
+        email,
+        role,
+        modules: modStr,
+        committed: true,
+        status: "pending",
+      }),
+    });
+    if (!dbRes.ok) throw new Error("No se pudo registrar la solicitud.");
+
+    // Disparar alerta push instantánea al celular del administrador
+    fetch(`${sbUrl}/functions/v1/public-notify`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind: "beta", name, email, extra: `${role} · ${modStr}` }),
+    }).catch(() => {});
+
+    st.style.color = "#15803d";
+    st.textContent = "✓ Solicitud enviada con éxito. En cuanto aprobemos tu acceso podrás iniciar sesión en GeoWolf con tu cuenta de Google o correo.";
+    document.getElementById("beta-form").reset();
+    setTimeout(() => closeBetaModal(), 2800);
+  } catch (err) {
+    st.style.color = "#dc2626";
+    st.textContent = "Error al enviar solicitud (" + (err?.message || "red") + "). Intenta de nuevo en unos segundos.";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Aceptar compromiso y enviar";
   }
-
-  const text =
-    `Solicitud de Membresía Beta Tester — GeoWolf v${cfg.version || "2.0"}\n` +
-    `Nombre: ${name}\n` +
-    `Correo: ${email}\n` +
-    `Perfil: ${role}\n` +
-    `Módulos a probar: ${payload.modulos}\n` +
-    `ID de equipo: ${mid}\n` +
-    `Compromiso: ${commitmentText}`;
-
-  if (cfg.whatsappNumber) {
-    window.open(`https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank");
-  } else {
-    const subj = encodeURIComponent("Solicitud Beta Tester (Compromiso Aceptado) — GeoWolf");
-    window.location.href = `mailto:${cfg.contactEmail || "contacto@geowolf.io"}?subject=${subj}&body=${encodeURIComponent(text)}`;
-  }
-  closeBetaModal();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -385,6 +377,13 @@ async function submitAcademicVerification(e) {
       }),
     });
     if (!dbRes.ok) throw new Error("No se pudo registrar la solicitud.");
+
+    // Disparar alerta push instantánea al celular del administrador
+    fetch(`${sbUrl}/functions/v1/public-notify`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind: "academic", name, email, extra: inst }),
+    }).catch(() => {});
 
     statusEl.style.color = "#15803d";
     statusEl.innerHTML =

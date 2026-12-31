@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GeoWolf Admin — Gestión de Negocio</title>
+  <meta name="theme-color" content="#0B0F14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GeoWolf Admin" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+  <link rel="apple-touch-icon" href="../assets/geowolf_logo.png" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #0B0F14;
+      --card: #121821;
+      --card2: #18212E;
+      --border: #243041;
+      --fg: #F1F5F9;
+      --muted: #8FA0B5;
+      --accent: #38BDF8;
+      --green: #22C55E;
+      --amber: #F59E0B;
+      --red: #EF4444;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; background: var(--bg); color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding-bottom: 84px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 15, 20, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 16px; }
+    .brand img { width: 28px; height: 28px; border-radius: 6px; }
+    .pill {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 3px;
+      text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .pill-pro { background: rgba(56,189,248,.16); color: #38BDF8; border: 1px solid rgba(56,189,248,.35); }
+    .pill-acad { background: rgba(245,158,11,.16); color: #F59E0B; border: 1px solid rgba(245,158,11,.35); }
+    .pill-beta { background: rgba(34,197,94,.16); color: #22C55E; border: 1px solid rgba(34,197,94,.35); }
+    .pill-pending { background: rgba(245,158,11,.16); color: #FBBF24; }
+    .pill-approved, .pill-active { background: rgba(34,197,94,.16); color: #4ADE80; }
+    .pill-rejected, .pill-expired { background: rgba(239,68,68,.16); color: #F87171; }
+
+    .wrap { max-width: 720px; margin: 0 auto; padding: 14px; }
+    .login-box {
+      max-width: 400px; margin: 14vh auto 0; background: var(--card);
+      border: 1px solid var(--border); border-radius: 8px; padding: 28px 22px; text-align: center;
+    }
+    .login-box img { width: 56px; height: 56px; margin-bottom: 10px; }
+    .login-box h1 { margin: 0 0 8px; font-size: 20px; }
+    .login-box p { margin: 0 0 20px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid var(--border); border-radius: 5px; padding: 10px 14px;
+      font-weight: 600; font-size: 13.5px; cursor: pointer; background: var(--card2); color: var(--fg);
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #082F49; border-color: var(--accent); }
+    .btn-green { background: #16A34A; color: #FFFFFF; border-color: #16A34A; }
+    .btn-red { background: rgba(239,68,68,.14); color: #FCA5A5; border-color: rgba(239,68,68,.38); }
+    .btn-sm { padding: 7px 11px; font-size: 12.5px; }
+    .btn-full { width: 100%; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px;
+    }
+    .kpi span { display: block; font-size: 11.5px; color: var(--muted); margin-bottom: 4px; }
+    .kpi strong { font-size: 22px; font-weight: 700; }
+    .kpi small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 6px;
+      padding: 13px 14px; margin-bottom: 10px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-title { font-weight: 700; font-size: 14.5px; }
+    .card-sub { color: var(--muted); font-size: 12.5px; margin-top: 2px; word-break: break-all; }
+    .card-meta { color: var(--muted); font-size: 12px; margin-top: 6px; line-height: 1.45; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    .sec-title {
+      font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.6px;
+      color: var(--muted); margin: 14px 0 8px; display: flex; justify-content: space-between; align-items: center;
+    }
+    input, select {
+      width: 100%; background: var(--bg); color: var(--fg); border: 1px solid var(--border);
+      border-radius: 5px; padding: 10px 12px; font-size: 14px; margin-bottom: 10px;
+    }
+    .cred-thumb {
+      width: 100%; max-height: 220px; object-fit: contain; background: #05070A;
+      border-radius: 5px; border: 1px solid var(--border); margin-top: 8px; cursor: pointer;
+    }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(11, 15, 20, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; cursor: pointer;
+      position: relative;
+    }
+    .nav-btn.active { color: var(--accent); }
+    .badge-cnt {
+      position: absolute; top: 2px; right: 18%; background: var(--red); color: #fff;
+      font-size: 10px; font-weight: 700; min-width: 16px; height: 16px; border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center; padding: 0 4px;
+    }
+    .toast {
+      position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 50;
+      background: #0F172A; color: #F8FAFC; border: 1px solid var(--accent);
+      padding: 10px 16px; border-radius: 6px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,.5); display: none; max-width: 92vw; text-align: center;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="../assets/geowolf_logo.png" alt="GeoWolf" />
+      <span>GeoWolf Admin</span>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <button class="btn btn-sm hidden" id="btn-refresh" onclick="loadDashboard()">↻ Actualizar</button>
+      <button class="btn btn-sm hidden" id="btn-logout" onclick="doLogout()">Salir</button>
+    </div>
+  </header>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- PANTALLA DE LOGIN ADMIN -->
+  <main id="view-login" class="wrap">
+    <div class="login-box">
+      <img src="../assets/geowolf_logo.png" alt="GeoWolf" />
+      <h1>Panel Privado GeoWolf</h1>
+      <p>Acceso exclusivo para el administrador. Inicia sesión con tu cuenta de Google para gestionar Beta Testers, credenciales académicas y ventas.</p>
+      <button class="btn btn-primary btn-full" onclick="loginGoogle()">G &nbsp; Entrar con Google</button>
+      <div id="login-err" style="color:#FCA5A5; font-size:12.5px; margin-top:12px;"></div>
+    </div>
+  </main>
+
+  <!-- APP PRINCIPAL -->
+  <main id="view-app" class="wrap hidden">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <span>Usuarios Activos</span>
+        <strong id="k-active">0</strong>
+        <small id="k-breakdown">PRO: 0 · ACAD: 0 · BETA: 0</small>
+      </div>
+      <div class="kpi">
+        <span>Ventas Registradas</span>
+        <strong id="k-sales">$0</strong>
+        <small id="k-pending">Pendientes: 0 Beta · 0 Acad</small>
+      </div>
+    </div>
+
+    <!-- TAB 1: BETA TESTERS -->
+    <section id="tab-beta">
+      <div class="sec-title">
+        <span>Solicitudes Beta Tester</span>
+        <span id="cnt-beta-lbl">0</span>
+      </div>
+      <div id="list-beta"></div>
+    </section>
+
+    <!-- TAB 2: ACADÉMICO -->
+    <section id="tab-academic" class="hidden">
+      <div class="sec-title">
+        <span>Credenciales Escolares (Académico)</span>
+        <span id="cnt-acad-lbl">0</span>
+      </div>
+      <div id="list-academic"></div>
+    </section>
+
+    <!-- TAB 3: VENTAS Y ALERTAS -->
+    <section id="tab-sales" class="hidden">
+      <div class="card">
+        <div class="card-title">Alertas instantáneas en tu teléfono</div>
+        <div class="card-sub" style="margin-top:4px;">
+          Instala la app gratuita <b>ntfy</b> (Android / iPhone) y suscríbete a tu canal privado:
+        </div>
+        <div style="margin:10px 0; padding:9px 12px; background:#0B0F14; border:1px solid var(--border); border-radius:5px; font-family:monospace; font-size:13.5px; color:#38BDF8;" id="ntfy-topic-box">—</div>
+        <div class="card-actions">
+          <button class="btn btn-sm btn-primary" onclick="copyNtfyTopic()">Copiar canal</button>
+          <button class="btn btn-sm" onclick="sendTestPush()">Enviar alerta de prueba</button>
+        </div>
+      </div>
+      <div class="sec-title"><span>Historial de Ventas (Stripe)</span></div>
+      <div id="list-sales"></div>
+    </section>
+
+    <!-- TAB 4: CLIENTES / ALTA MANUAL -->
+    <section id="tab-members" class="hidden">
+      <div class="card">
+        <div class="card-title" style="margin-bottom:8px;">Alta / Edición rápida de acceso</div>
+        <input id="m-email" type="email" placeholder="correo@usuario.com" />
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <select id="m-plan">
+            <option value="BETA">Plan BETA</option>
+            <option value="PRO">Plan PRO</option>
+            <option value="ACADEMIC">Plan ACADEMIC</option>
+          </select>
+          <select id="m-status">
+            <option value="active">Activo</option>
+            <option value="expired">Pausado / Vencido</option>
+          </select>
+        </div>
+        <button class="btn btn-green btn-full" onclick="saveManualMember()">Guardar y activar al instante</button>
+      </div>
+      <div class="sec-title"><span>Miembros registrados</span></div>
+      <input id="m-search" type="search" placeholder="Buscar por correo o plan…" oninput="renderMembers()" />
+      <div id="list-members"></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav hidden" id="bottom-nav">
+    <button class="nav-btn active" data-tab="beta" onclick="switchTab('beta')">
+      <span style="font-size:17px;">🧪</span><span>Beta</span>
+      <span class="badge-cnt hidden" id="b-beta">0</span>
+    </button>
+    <button class="nav-btn" data-tab="academic" onclick="switchTab('academic')">
+      <span style="font-size:17px;">🎓</span><span>Académico</span>
+      <span class="badge-cnt hidden" id="b-acad">0</span>
+    </button>
+    <button class="nav-btn" data-tab="sales" onclick="switchTab('sales')">
+      <span style="font-size:17px;">💰</span><span>Ventas</span>
+    </button>
+    <button class="nav-btn" data-tab="members" onclick="switchTab('members')">
+      <span style="font-size:17px;">👥</span><span>Clientes</span>
+    </button>
+  </nav>
+
+  <script>
+    const SUPABASE_URL = "https://asscdubjypvvfktmunki.supabase.co";
+    const SUPABASE_ANON = "sb_publishable_q0hL1GSSr0wnEBT0bhHC3g_Ja5j2Q5Q";
+    const ADMIN_API = `${SUPABASE_URL}/functions/v1/admin-api`;
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+    let currentSession = null;
+    let stateData = { memberships: [], beta_requests: [], academic_requests: [], sales_events: [], ntfy_topic: "" };
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => { t.style.display = "none"; }, 3200);
+    }
+
+    async function loginGoogle() {
+      document.getElementById("login-err").textContent = "";
+      const { error } = await sb.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: window.location.origin + "/admin/" }
+      });
+      if (error) document.getElementById("login-err").textContent = error.message;
+    }
+
+    async function doLogout() {
+      await sb.auth.signOut();
+      location.reload();
+    }
+
+    async function callAdmin(payload) {
+      if (!currentSession) throw new Error("Sin sesión activa");
+      const res = await fetch(ADMIN_API, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${currentSession.access_token}`
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Error de servidor");
+      return data;
+    }
+
+    async function loadDashboard() {
+      try {
+        const d = await callAdmin({ action: "dashboard" });
+        stateData = d;
+        document.getElementById("view-login").classList.add("hidden");
+        document.getElementById("view-app").classList.remove("hidden");
+        document.getElementById("bottom-nav").classList.remove("hidden");
+        document.getElementById("btn-refresh").classList.remove("hidden");
+        document.getElementById("btn-logout").classList.remove("hidden");
+
+        document.getElementById("k-active").textContent = d.kpis.active_total;
+        document.getElementById("k-breakdown").textContent =
+          `PRO: ${d.kpis.active_pro} · ACAD: ${d.kpis.active_academic} · BETA: ${d.kpis.active_beta}`;
+        document.getElementById("k-sales").textContent = `$${Number(d.kpis.total_sales_usd || 0).toLocaleString("en-US")} USD`;
+        document.getElementById("k-pending").textContent =
+          `Pendientes: ${d.kpis.pending_beta} Beta · ${d.kpis.pending_academic} Acad`;
+        document.getElementById("ntfy-topic-box").textContent = d.ntfy_topic || "No configurado";
+
+        const bb = document.getElementById("b-beta");
+        bb.textContent = d.kpis.pending_beta;
+        bb.classList.toggle("hidden", !d.kpis.pending_beta);
+        const ba = document.getElementById("b-acad");
+        ba.textContent = d.kpis.pending_academic;
+        ba.classList.toggle("hidden", !d.kpis.pending_academic);
+
+        renderBeta();
+        renderAcademic();
+        renderSales();
+        renderMembers();
+      } catch (err) {
+        document.getElementById("view-login").classList.remove("hidden");
+        document.getElementById("view-app").classList.add("hidden");
+        document.getElementById("bottom-nav").classList.add("hidden");
+        document.getElementById("login-err").textContent = err.message;
+      }
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return "";
+      try { return new Date(iso).toLocaleString("es-MX", { dateStyle: "short", timeStyle: "short" }); }
+      catch { return iso; }
+    }
+
+    function renderBeta() {
+      const items = stateData.beta_requests || [];
+      document.getElementById("cnt-beta-lbl").textContent = `${items.length} registro(s)`;
+      const el = document.getElementById("list-beta");
+      if (!items.length) {
+        el.innerHTML = `<div class="card"><div class="card-sub">Aún no hay solicitudes Beta Tester. Cuando alguien llene el formulario en geowolf-app.github.io aparecerá aquí al instante.</div></div>`;
+        return;
+      }
+      el.innerHTML = items.map((r) => `
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <div class="card-title">${esc(r.full_name)}</div>
+              <div class="card-sub">${esc(r.email)}</div>
+            </div>
+            <span class="pill pill-${esc(r.status)}">${esc(r.status)}</span>
+          </div>
+          <div class="card-meta">
+            Perfil: ${esc(r.role)}<br/>
+            Módulos: ${esc(r.modules || "Todos")}<br/>
+            Fecha: ${fmtDate(r.created_at)}
+          </div>
+          ${r.status === "pending" ? `
+            <div class="card-actions">
+              <button class="btn btn-green btn-sm" onclick="approveBeta('${esc(r.id)}','${esc(r.email)}')">✓ Autorizar y dar acceso</button>
+              <button class="btn btn-red btn-sm" onclick="rejectBeta('${esc(r.id)}')">Rechazar</button>
+            </div>` : ""}
+        </div>
+      `).join("");
+    }
+
+    function renderAcademic() {
+      const items = stateData.academic_requests || [];
+      document.getElementById("cnt-acad-lbl").textContent = `${items.length} solicitud(es)`;
+      const el = document.getElementById("list-academic");
+      if (!items.length) {
+        el.innerHTML = `<div class="card"><div class="card-sub">Sin credenciales escolares pendientes.</div></div>`;
+        return;
+      }
+      el.innerHTML = items.map((r) => `
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <div class="card-title">${esc(r.full_name)}</div>
+              <div class="card-sub">${esc(r.email)}</div>
+            </div>
+            <span class="pill pill-${esc(r.status)}">${esc(r.status)}</span>
+          </div>
+          <div class="card-meta">Institución: <b>${esc(r.institution)}</b> · ${fmtDate(r.created_at)}</div>
+          ${r.signed_url ? `<a href="${esc(r.signed_url)}" target="_blank"><img class="cred-thumb" src="${esc(r.signed_url)}" alt="Credencial escolar" /></a>` : ""}
+          <div class="card-actions">
+            ${r.status === "pending" ? `
+              <button class="btn btn-green btn-sm" onclick="approveAcademic('${esc(r.id)}','${esc(r.email)}')">✓ Aprobar y copiar link</button>
+              <button class="btn btn-red btn-sm" onclick="rejectAcademic('${esc(r.id)}')">Rechazar</button>
+            ` : `
+              <button class="btn btn-sm" onclick="copyAcademicLink('${esc(r.email)}')">Copiar link Académico</button>
+            `}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderSales() {
+      const items = stateData.sales_events || [];
+      const el = document.getElementById("list-sales");
+      if (!items.length) {
+        el.innerHTML = `<div class="card"><div class="card-sub">Aún no hay movimientos de Stripe registrados. Cada suscripción nueva aparecerá aquí y te llegará como alerta push.</div></div>`;
+        return;
+      }
+      el.innerHTML = items.map((s) => `
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <div class="card-title">${esc(s.email)}</div>
+              <div class="card-sub">${esc(s.event_type)} · ${fmtDate(s.created_at)}</div>
+            </div>
+            <strong style="color:#4ADE80;">$${Number(s.amount_usd || 0).toFixed(0)} USD</strong>
+          </div>
+          <div class="card-meta"><span class="pill pill-${String(s.plan||"pro").toLowerCase()}">${esc(s.plan)}</span> <span class="pill pill-${esc(s.status)}">${esc(s.status)}</span></div>
+        </div>
+      `).join("");
+    }
+
+    function renderMembers() {
+      const q = (document.getElementById("m-search")?.value || "").trim().toLowerCase();
+      const items = (stateData.memberships || []).filter((m) =>
+        !q || String(m.email).toLowerCase().includes(q) || String(m.plan).toLowerCase().includes(q)
+      );
+      const el = document.getElementById("list-members");
+      el.innerHTML = items.map((m) => {
+        const isAct = String(m.status).toLowerCase() === "active";
+        const pl = String(m.plan || "PRO").toLowerCase();
+        return `
+          <div class="card">
+            <div class="card-top">
+              <div>
+                <div class="card-title">${esc(m.email)}</div>
+                <div class="card-sub">Actualizado: ${fmtDate(m.updated_at)}</div>
+              </div>
+              <div style="display:flex; gap:5px;">
+                <span class="pill pill-${pl}">${esc(m.plan)}</span>
+                <span class="pill pill-${esc(m.status)}">${esc(m.status)}</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-sm ${isAct ? 'btn-red' : 'btn-green'}" onclick="toggleMember('${esc(m.email)}','${esc(m.plan)}','${isAct ? 'expired' : 'active'}')">
+                ${isAct ? 'Pausar acceso' : 'Reactivar acceso'}
+              </button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function switchTab(name) {
+      ["beta", "academic", "sales", "members"].forEach((t) => {
+        document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== name);
+      });
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+    }
+
+    async function approveBeta(id, email) {
+      try {
+        const r = await callAdmin({ action: "approve_beta", id, email });
+        showToast(r.message);
+        loadDashboard();
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function rejectBeta(id) {
+      try {
+        await callAdmin({ action: "reject_beta", id });
+        showToast("Solicitud Beta rechazada.");
+        loadDashboard();
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function approveAcademic(id, email) {
+      try {
+        const r = await callAdmin({ action: "approve_academic", id, email });
+        const txt = `¡Hola! Tu credencial escolar fue aprobada para GeoWolf Académico.\n\nActiva tu plan aquí:\n• Anual ($99 USD/año): ${r.checkout_academic_yearly}\n• Mensual ($19 USD/mes): ${r.checkout_academic_monthly}`;
+        try { await navigator.clipboard.writeText(txt); showToast("Aprobado · Mensaje con links copiado ✓"); }
+        catch { showToast(r.message); }
+        loadDashboard();
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function copyAcademicLink(email) {
+      const txt = `¡Hola! Tu credencial escolar fue aprobada para GeoWolf Académico.\n\nActiva tu plan aquí:\n• Anual ($99 USD/año): https://buy.stripe.com/cNi8wRajveqa5KB6zw7kc03\n• Mensual ($19 USD/mes): https://buy.stripe.com/eVqaEZ0IVbdY5KBaPM7kc02`;
+      try { await navigator.clipboard.writeText(txt); showToast(`Mensaje copiado para ${email} ✓`); }
+      catch { showToast("Copia los links desde Stripe."); }
+    }
+
+    async function rejectAcademic(id) {
+      try {
+        await callAdmin({ action: "reject_academic", id });
+        showToast("Solicitud académica rechazada.");
+        loadDashboard();
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function saveManualMember() {
+      const email = document.getElementById("m-email").value.trim();
+      const plan = document.getElementById("m-plan").value;
+      const status = document.getElementById("m-status").value;
+      if (!email) { showToast("Escribe un correo."); return; }
+      try {
+        const r = await callAdmin({ action: "upsert_member", email, plan, status });
+        document.getElementById("m-email").value = "";
+        showToast(r.message);
+        loadDashboard();
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function toggleMember(email, plan, nextStatus) {
+      try {
+        const r = await callAdmin({ action: "upsert_member", email, plan, status: nextStatus });
+        showToast(r.message);
+        loadDashboard();
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function copyNtfyTopic() {
+      if (!stateData.ntfy_topic) return;
+      try { await navigator.clipboard.writeText(stateData.ntfy_topic); showToast("Canal privado copiado ✓"); }
+      catch { showToast(stateData.ntfy_topic); }
+    }
+
+    async function sendTestPush() {
+      try {
+        const r = await callAdmin({ action: "test_push" });
+        showToast(r.message);
+      } catch (e) { showToast(e.message); }
+    }
+
+    // Arranque y detección de sesión Google OAuth
+    sb.auth.onAuthStateChange((_ev, session) => {
+      currentSession = session;
+      if (session) loadDashboard();
+    });
+    sb.auth.getSession().then(({ data }) => {
+      currentSession = data.session;
+      if (currentSession) loadDashboard();
+    });
+  </script>
+</body>
+</html>
