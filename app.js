@@ -124,12 +124,10 @@ function setBilling(mode) {
   if (mode === "monthly") {
     pAcad.innerHTML = `$19 <span>USD / mes</span>`;
     pPro.innerHTML = `$79 <span>USD / mes</span>`;
-    btnAcad.href = cfg.checkoutAcademicMonthly || "#";
     btnPro.href = cfg.checkoutProMonthly || "#";
   } else {
     pAcad.innerHTML = `$99 <span>USD / año</span>`;
     pPro.innerHTML = `$690 <span>USD / año</span>`;
-    btnAcad.href = cfg.checkoutAcademicYearly || "#";
     btnPro.href = cfg.checkoutProYearly || "#";
   }
 }
@@ -260,6 +258,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (ev.key === "Escape") {
       closeLightbox();
       closeBetaModal();
+      closeAcademicModal();
       closeLegalModal();
     }
   });
@@ -272,6 +271,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(".calc-check").forEach((c) => c.addEventListener("change", updateCalculator));
   document.querySelectorAll(".billing-btn").forEach((b) => b.addEventListener("click", () => setBilling(b.dataset.bill)));
   document.getElementById("beta-form").addEventListener("submit", submitBetaRequest);
+  const acadForm = document.getElementById("academic-form");
+  if (acadForm) acadForm.addEventListener("submit", submitAcademicVerification);
 
   setShot("ert");
   updateCalculator();
@@ -289,8 +290,8 @@ const LEGAL_TEXTS = {
   privacy: {
     title: "Política de Privacidad — GeoWolf",
     html: `<p><b>1. Datos de tus proyectos:</b> Todos tus archivos geofísicos, inversiones, mapas y reportes se procesan <b>localmente en tu computadora</b>. GeoWolf no sube ni almacena tus datos de campo en servidores externos.</p>
-<p><b>2. Datos de cuenta:</b> Únicamente almacenamos tu correo electrónico y el estado de tu suscripción (vía Supabase Auth y Lemon Squeezy) para habilitar el inicio de sesión con Google o correo y sincronizar tu membresía.</p>
-<p><b>3. Pagos:</b> Los cobros con tarjeta o PayPal son procesados de forma segura por nuestro Merchant of Record (Lemon Squeezy); GeoWolf nunca tiene acceso a los números de tu tarjeta.</p>`,
+<p><b>2. Datos de cuenta:</b> Únicamente almacenamos tu correo electrónico y el estado de tu suscripción (vía Supabase Auth y Stripe) para habilitar el inicio de sesión con Google o correo y sincronizar tu membresía.</p>
+<p><b>3. Pagos:</b> Los cobros con tarjeta son procesados de forma segura por Stripe; GeoWolf nunca tiene acceso a los números de tu tarjeta.</p>`,
   },
   refund: {
     title: "Política de Reembolso — GeoWolf",
@@ -310,4 +311,93 @@ function openLegalModal(kind) {
 function closeLegalModal() {
   const el = document.getElementById("legal-modal");
   if (el) el.classList.remove("open");
+}
+
+function openAcademicModal() {
+  const st = document.getElementById("academic-status");
+  if (st) st.style.display = "none";
+  const el = document.getElementById("academic-modal");
+  if (el) el.classList.add("open");
+}
+
+function closeAcademicModal() {
+  const el = document.getElementById("academic-modal");
+  if (el) el.classList.remove("open");
+}
+
+async function submitAcademicVerification(e) {
+  e.preventDefault();
+  const cfg = window.GEOWOLF_CONFIG || {};
+  const sbUrl = (cfg.supabaseUrl || "https://asscdubjypvvfktmunki.supabase.co").replace(/\/$/, "");
+  const sbKey = cfg.supabaseAnonKey || "sb_publishable_q0hL1GSSr0wnEBT0bhHC3g_Ja5j2Q5Q";
+
+  const name = document.getElementById("a-name").value.trim();
+  const email = document.getElementById("a-email").value.trim().toLowerCase();
+  const inst = document.getElementById("a-inst").value.trim();
+  const fileInput = document.getElementById("a-file");
+  const file = fileInput && fileInput.files ? fileInput.files[0] : null;
+  const statusEl = document.getElementById("academic-status");
+  const btn = document.getElementById("academic-submit-btn");
+
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) {
+    statusEl.style.color = "#dc2626";
+    statusEl.textContent = "El archivo supera los 5 MB. Sube una foto más ligera.";
+    statusEl.style.display = "block";
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = "Subiendo credencial…";
+  statusEl.style.color = "#0284c7";
+  statusEl.textContent = "Enviando tu credencial de forma segura…";
+  statusEl.style.display = "block";
+
+  try {
+    const ext = (file.name.split(".").pop() || "jpg").replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+    const safeEmail = email.replace(/[^a-z0-9._-]/g, "_");
+    const objectPath = `${safeEmail}_${Date.now()}.${ext}`;
+
+    const upRes = await fetch(`${sbUrl}/storage/v1/object/academic-ids/${objectPath}`, {
+      method: "POST",
+      headers: {
+        apikey: sbKey,
+        "Content-Type": file.type || "application/octet-stream",
+        "x-upsert": "true",
+      },
+      body: file,
+    });
+    if (!upRes.ok) throw new Error("No se pudo subir la foto de credencial.");
+
+    const dbRes = await fetch(`${sbUrl}/rest/v1/academic_requests`, {
+      method: "POST",
+      headers: {
+        apikey: sbKey,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify({
+        full_name: name,
+        email,
+        institution: inst,
+        credential_path: objectPath,
+        status: "pending",
+      }),
+    });
+    if (!dbRes.ok) throw new Error("No se pudo registrar la solicitud.");
+
+    statusEl.style.color = "#15803d";
+    statusEl.innerHTML =
+      "<b>¡Credencial recibida!</b> Validaremos tu documento en menos de 24 h y te enviaremos tu enlace exclusivo de pago del Plan Académico a <b>" +
+      email +
+      "</b>.";
+    document.getElementById("academic-form").reset();
+  } catch (err) {
+    statusEl.style.color = "#dc2626";
+    statusEl.textContent =
+      "No se pudo enviar automáticamente (" + (err?.message || "red") + "). Intenta nuevamente en unos segundos.";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Enviar credencial para validación";
+  }
 }

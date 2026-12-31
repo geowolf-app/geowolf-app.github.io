@@ -262,8 +262,8 @@
             <li>Modo Inteligente guiado + Modo Experto con controles comerciales</li>
             <li>Inicio de sesión con Google y operación offline en tus prácticas de campo</li>
           </ul>
-          <a class="btn btn-outline btn-full" id="btn-acad" href="#">Activar Plan Académico</a>
-          <div class="p-note">Uso no comercial · Actualizaciones incluidas durante la vigencia.</div>
+          <button class="btn btn-outline btn-full" id="btn-acad" type="button" onclick="openAcademicModal()">Verificar Credencial y Activar</button>
+          <div class="p-note">Requiere validación de credencial escolar vigente · Actualizaciones incluidas.</div>
         </div>
 
         <div class="p-card featured">
@@ -392,6 +392,37 @@
         <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
           <button type="button" class="btn btn-outline btn-sm" onclick="closeBetaModal()">Cancelar</button>
           <button type="submit" class="btn btn-primary btn-sm" id="beta-submit-btn">Aceptar compromiso y enviar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL VERIFICACIÓN ACADÉMICA (BLINDAJE CON CREDENCIAL ESCOLAR) -->
+  <div class="modal-bg" id="academic-modal" onclick="if(event.target===this) closeAcademicModal()">
+    <div class="modal">
+      <h3>Verificación de Plan Académico</h3>
+      <p>Para proteger el descuento educativo, sube una foto legible de tu <b>credencial escolar o docente vigente</b>. Al validar tu solicitud, recibirás tu enlace exclusivo para activar el Plan Académico.</p>
+      <form id="academic-form">
+        <div class="field">
+          <label for="a-name">Nombre completo *</label>
+          <input id="a-name" required placeholder="Ej. Carlos Mendoza López" />
+        </div>
+        <div class="field">
+          <label for="a-email">Correo electrónico (el que usarás en GeoWolf) *</label>
+          <input id="a-email" type="email" required placeholder="carlos@universidad.edu.mx" />
+        </div>
+        <div class="field">
+          <label for="a-inst">Universidad / Institución *</label>
+          <input id="a-inst" required placeholder="Ej. UNAM · BUAP · IPN · UDG..." />
+        </div>
+        <div class="field">
+          <label for="a-file">Foto de credencial escolar vigente (JPG, PNG o PDF, máx. 5 MB) *</label>
+          <input id="a-file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required />
+        </div>
+        <div id="academic-status" style="font-size:13px; margin-top:8px; display:none;"></div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeAcademicModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="academic-submit-btn">Enviar credencial para validación</button>
         </div>
       </form>
     </div>
