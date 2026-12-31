@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoWolf — Software Geofísico de Nueva Generación</title>
+  <meta name="description" content="Geoeléctrica 2.5D FEM, Sísmica Activa (Refracción + MASW 2D), Georradar GPR 2D/3D, Gravimetría/Magnetometría, Sísmica Pasiva H/V e Integración Territorial 3D en una sola suite nativa." />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <nav class="nav" id="main-nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#">
+        <img src="assets/geowolf_logo.png" alt="GeoWolf" />
+        <span>GeoWolf</span>
+      </a>
+      <div class="nav-links">
+        <a href="#interfaz">Interfaz Real</a>
+        <a href="#flujo">Tecnología</a>
+        <a href="#ahorro">Comparativa</a>
+        <a href="#precios">Membresías</a>
+        <a href="#faq">Preguntas</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-ghost-light btn-sm" onclick="openBetaModal()">Programa Beta</button>
+        <a class="btn btn-primary btn-sm js-download-btn" href="#">Descargar</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO DOCUMENTAL FULL-BLEED -->
+  <header class="hero-full">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="hero-scrim"></div>
+    <div class="wrap hero-content">
+      <span class="eyebrow">Suite Geofísica Modular · Windows Nativo</span>
+      <h1>Del levantamiento en campo al modelo geológico, sin fricción.</h1>
+      <p>
+        GeoWolf reúne seis módulos geofísicos en una sola plataforma de escritorio rápida y precisa:
+        Geoeléctrica 2.5D FEM, Sísmica Activa, Georradar GPR, Gravimetría/Magnetometría, Sísmica Pasiva H/V
+        e Integración Territorial 3D multimétodo.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-white js-download-btn" href="#">Descargar GeoWolf (Windows)</a>
+        <button class="btn btn-ghost-light" onclick="openBetaModal()">Postularme como Beta Tester</button>
+      </div>
+      <div class="hero-metrics">
+        <div class="hero-metric">
+          <strong>6 Módulos</strong>
+          <span>5 métodos + Integración Territorial 3D</span>
+        </div>
+        <div class="hero-metric">
+          <strong>2.5D Q1 FEM</strong>
+          <span>Inversión física con topografía real</span>
+        </div>
+        <div class="hero-metric">
+          <strong>APA 7 · GeoTIFF · DXF</strong>
+          <span>Entregables marca blanca en minutos</span>
+        </div>
+        <div class="hero-metric">
+          <strong>Google + Offline</strong>
+          <span>Acceso en 1 clic y 30 días sin señal</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- DARK PRODUCT STAGE: CAPTURAS REALES DE GEOWOLF -->
+  <section class="stage-band" id="interfaz">
+    <div class="wrap">
+      <div class="stage-hdr" data-reveal>
+        <div>
+          <span class="eyebrow">Capturas Reales del Software</span>
+          <h2>Una interfaz pensada para decidir con claridad.</h2>
+        </div>
+        <p>Explora vistas reales de GeoWolf procesando archivos de campo. Haz clic en cualquier captura para verla a pantalla completa.</p>
+      </div>
+
+      <div class="stage-tabs" data-reveal data-reveal-delay="1">
+        <button class="stage-tab active" data-shot="ert">Geoeléctrica ERT 2D + IP</button>
+        <button class="stage-tab" data-shot="word">Informe Word APA 7</button>
+        <button class="stage-tab" data-shot="report">Sección Interpretada</button>
+        <button class="stage-tab" data-shot="gpr">Georradar GPR 2D</button>
+        <button class="stage-tab" data-shot="hv">Sísmica Pasiva H/V</button>
+        <button class="stage-tab" data-shot="potentials">Gravimetría / Magnetometría</button>
+        <button class="stage-tab" data-shot="hub">Hub 6 Módulos</button>
+      </div>
+
+      <div class="stage-frame" data-reveal data-reveal-delay="2">
+        <div class="stage-img-wrap" id="stage-zoom-trigger">
+          <img id="stage-img" src="assets/screenshots/02_ert_inversion.png" alt="Captura real de GeoWolf" />
+          <span class="zoom-hint">Clic para ampliar</span>
+        </div>
+        <div class="stage-caption">
+          <div>
+            <h3 id="stage-title"></h3>
+            <p id="stage-desc"></p>
+          </div>
+          <div class="stage-specs" id="stage-specs"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPÍTULOS EDITORIALES (ESTILO TEMCOMPANY) -->
+  <section class="sec" id="flujo">
+    <div class="wrap">
+      <div class="sec-hdr" data-reveal>
+        <span class="eyebrow eyebrow-dark">Ingeniería y Flujo de Trabajo</span>
+        <h2>Rigor matemático publicable, velocidad de estudio moderno.</h2>
+        <p>Cada paso fue diseñado para eliminar tareas repetitivas y devolver el control técnico al ingeniero geofísico.</p>
+      </div>
+
+      <!-- CAPÍTULO 1 -->
+      <article class="chapter" data-reveal>
+        <div class="chapter-text">
+          <div class="chapter-num">01 / Inversión 2.5D FEM y AutoTuneEngine</div>
+          <h3>Modelos físicos precisos desde el primer clic.</h3>
+          <p>
+            Nuestro motor geoeléctrico resuelve Elementos Finitos 2.5D (Q1 FEM) con derivadas de Fréchet exactas por adjunto,
+            topografía real y profundidad de investigación (DOI). Si el ajuste inicial detecta ruido extremo,
+            <b>AutoTuneEngine</b> depura residuos atípicos y afina la regularización automáticamente.
+          </p>
+          <ul class="chapter-list">
+            <li>Lectura directa de ABEM (.ohm), IRIS Syscal, Res2DInv (.dat) y CSV/TXT inteligentes</li>
+            <li>Inversión simultánea de Resistividad, Polarización Inducida (IP) y monitoreo Time-Lapse 4D</li>
+            <li>Modo Inteligente guiado para rapidez y Modo Experto para control total de cada parámetro</li>
+          </ul>
+        </div>
+        <div class="shot-card js-lightbox" data-src="assets/screenshots/02_ert_inversion.png">
+          <img src="assets/screenshots/02_ert_inversion.png" alt="Inversión Geoeléctrica ERT 2D en GeoWolf" loading="lazy" />
+        </div>
+      </article>
+
+      <!-- CAPÍTULO 2 -->
+      <article class="chapter reverse" data-reveal>
+        <div class="chapter-text">
+          <div class="chapter-num">02 / Georradar GPR y Sísmica Multicanal</div>
+          <h3>Detección coherente de horizontes, tuberías y estratigrafía.</h3>
+          <p>
+            Procesa radargramas GSSI, MALA y Sensors &amp; Software con cadena DSP completa, calibración interactiva de hipérbolas,
+            rastreo de horizontes por coherencia lateral, migración Stolt y Kirchhoff de velocidad variable <i>v(x, z)</i> y cubos C-Scan 3D.
+          </p>
+          <ul class="chapter-list">
+            <li>Sísmica Activa con rayos curvos de Moser (1991), MASW 1D/2D y clasificación Vs30</li>
+            <li>Sísmica Pasiva H/V Nakamura con lectura nativa MiniSEED y los 6 criterios SESAME (2004)</li>
+            <li>Gravimetría y Magnetometría con grillas FFT 2D, Deconvolución de Euler y Talwani (1959)</li>
+          </ul>
+        </div>
+        <div class="shot-card js-lightbox" data-src="assets/screenshots/04_gpr_bscan.png">
+          <img src="assets/screenshots/04_gpr_bscan.png" alt="Procesamiento Georradar GPR en GeoWolf" loading="lazy" />
+        </div>
+      </article>
+
+      <!-- CAPÍTULO 3 -->
+      <article class="chapter" data-reveal>
+        <div class="chapter-text">
+          <div class="chapter-num">03 / Integración Territorial 3D y Entregables Marca Blanca</div>
+          <h3>Del dato crudo al informe Word APA 7, QGIS, AutoCAD y Google Earth.</h3>
+          <p>
+            Combina proyectos de distintos métodos en una sola malla UTM con nuestro módulo de <b>Integración Territorial 3D</b>,
+            genera mapas areales de iso-valores y exporta reportes técnicos completamente personalizados con el logotipo,
+            empresa y cédula profesional de tu consultora.
+          </p>
+          <ul class="chapter-list">
+            <li>Reportes automáticos Marca Blanca en Word (.docx) y PDF bajo norma APA 7 con múltiples vistas 3D</li>
+            <li>Mapas Territoriales 2D con exportación nativa a GeoTIFF para QGIS y cartografía INEGI / SGM / Macrostrat</li>
+            <li>Exportación directa a AutoCAD (.dxf), Google Earth (.kml), Surfer (.xyz) y figuras hasta 450 DPI</li>
+          </ul>
+        </div>
+        <div class="shot-card js-lightbox" data-src="assets/screenshots/07_word_apa_report.jpg">
+          <img src="assets/screenshots/07_word_apa_report.jpg" alt="Informe Word APA 7 generado automáticamente por GeoWolf" loading="lazy" />
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- INTERLUDIO FOTOGRÁFICO DOCUMENTAL -->
+  <section class="interlude">
+    <div class="interlude-bg"></div>
+    <div class="interlude-scrim"></div>
+    <div class="wrap interlude-inner" data-reveal>
+      <span class="eyebrow">Construido para el Campo Real</span>
+      <h2>Trabaja donde están los datos, no donde hay internet.</h2>
+      <p>
+        Inicia sesión en un clic con tu cuenta de Google o correo, recibe actualizaciones automáticas sin reinstalar
+        y trabaja hasta 30 días 100 % offline en campo sin dongles USB ni claves manuales.
+      </p>
+      <a class="btn btn-white js-download-btn" href="#">Descargar para Windows</a>
+    </div>
+  </section>
+
+  <!-- CALCULADORA DE AHORRO -->
+  <section class="sec sec-alt" id="ahorro">
+    <div class="wrap">
+      <div class="sec-hdr" data-reveal>
+        <span class="eyebrow eyebrow-dark">Retorno de Inversión</span>
+        <h2>Seis módulos integrados en una sola suscripción.</h2>
+        <p>Selecciona los métodos que empleas en tus proyectos y compara el costo anual frente a las suites heredadas.</p>
+      </div>
+      <div class="calc-card" data-reveal>
+        <div class="calc-checks">
+          <div class="calc-item"><label><input type="checkbox" class="calc-check" data-price="6500" checked /> Geoeléctrica (ERT 2D/4D + IP + SEV 1D)</label><span>~$6,500 USD</span></div>
+          <div class="calc-item"><label><input type="checkbox" class="calc-check" data-price="6000" checked /> Sísmica Activa (Refracción 2D + MASW 1D/2D)</label><span>~$6,000 USD</span></div>
+          <div class="calc-item"><label><input type="checkbox" class="calc-check" data-price="7000" checked /> Georradar GPR 2D / C-Scan 3D</label><span>~$7,000 USD</span></div>
+          <div class="calc-item"><label><input type="checkbox" class="calc-check" data-price="11000" checked /> Gravimetría y Magnetometría (FFT + Talwani)</label><span>~$11,000 USD</span></div>
+          <div class="calc-item"><label><input type="checkbox" class="calc-check" data-price="1500" checked /> Sísmica Pasiva H/V Nakamura (SESAME)</label><span>~$1,500 USD</span></div>
+        </div>
+        <div class="calc-result">
+          <div class="small">Costo estimado en suites tradicionales</div>
+          <div class="big-old" id="calc-old">$32,000 USD</div>
+          <div class="small">Con GeoWolf Pro (los 6 módulos incluidos)</div>
+          <div class="big-new">$690 USD <span style="font-size:15px;font-weight:500;color:rgba(255,255,255,0.62);">/ año</span></div>
+          <div class="calc-save" id="calc-save">Ahorras 98%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMBRESÍAS (3 PLANES SIMÉTRICOS — SIN STUDIO) -->
+  <section class="sec" id="precios">
+    <div class="wrap">
+      <div class="sec-hdr" data-reveal>
+        <span class="eyebrow eyebrow-dark">Membresías</span>
+        <h2>Un plan claro para cada etapa de tu trabajo.</h2>
+        <p>Todas las suscripciones incluyen los seis módulos completos, actualizaciones automáticas y operación offline en campo.</p>
+        <div class="billing-toggle">
+          <button class="billing-btn active" data-bill="yearly">Pago Anual (Ahorra 27%)</button>
+          <button class="billing-btn" data-bill="monthly">Pago Mensual</button>
+        </div>
+      </div>
+
+      <div class="pricing-grid" data-reveal>
+        <div class="p-card">
+          <div class="p-tag">Programa Colaborativo</div>
+          <h3>Beta Tester</h3>
+          <div class="p-price">$0 <span>USD · invitación</span></div>
+          <div class="p-desc">Acceso gratuito completo para colegas e ingenieros que nos ayuden a pulir GeoWolf en proyectos reales.</div>
+          <ul class="p-list">
+            <li>Los <b>6 módulos geofísicos completos</b> (incluye Integración Territorial 3D)</li>
+            <li>Motor <b>AutoTuneEngine</b> + lector inteligente de datos</li>
+            <li>Exportación a Word APA 7, PDF, GeoTIFF (QGIS), AutoCAD (.dxf) y KML</li>
+            <li>Acceso en 1 clic con Google o correo + actualizaciones automáticas</li>
+            <li>Herramienta integrada de reporte de bugs y diagnóstico</li>
+          </ul>
+          <button class="btn btn-outline btn-full" onclick="openBetaModal()">Postularme como Beta Tester</button>
+          <div class="p-note">Requiere compromiso activo de reporte de errores y retroalimentación.</div>
+        </div>
+
+        <div class="p-card">
+          <div class="p-tag">Estudiantes y Docencia</div>
+          <h3>Académico</h3>
+          <div class="p-price" id="price-acad">$99 <span>USD / año</span></div>
+          <div class="p-desc">Ideal para tesis, investigación científica, prácticas de campo y laboratorios universitarios.</div>
+          <ul class="p-list">
+            <li>Los <b>6 módulos completos</b> (Eléctrica, Sísmica, GPR, Potenciales, H/V y Territorial 3D)</li>
+            <li>Reportes en <b>formato APA 7</b> con marco teórico y referencias reales</li>
+            <li>Figuras de alta resolución listas para tesis y artículos (hasta 450 DPI)</li>
+            <li>15 campañas reales de campo integradas listas para clase y prácticas</li>
+            <li>Modo Inteligente guiado + Modo Experto con controles comerciales</li>
+            <li>Inicio de sesión con Google y operación offline en tus prácticas de campo</li>
+          </ul>
+          <a class="btn btn-outline btn-full" id="btn-acad" href="#">Activar Plan Académico</a>
+          <div class="p-note">Uso no comercial · Actualizaciones incluidas durante la vigencia.</div>
+        </div>
+
+        <div class="p-card featured">
+          <div class="p-tag">Recomendado · Comercial</div>
+          <h3>GeoWolf Pro</h3>
+          <div class="p-price" id="price-pro">$690 <span>USD / año</span></div>
+          <div class="p-desc">Potencia total para consultores independientes, geofísicos, geotecnistas y despachos de ingeniería.</div>
+          <ul class="p-list">
+            <li><b>Uso comercial completo</b> en los 6 módulos geofísicos</li>
+            <li><b>Reportes Marca Blanca</b> (tu logotipo, consultora y cédula) en Word APA 7 y PDF</li>
+            <li><b>Integración Territorial 3D multimétodo</b>, Mapas GeoTIFF (QGIS), Time-Lapse 4D y C-Scan 3D</li>
+            <li>Lectura directa de <b>ABEM, IRIS Syscal, Res2DInv, SEG-2/Y, GSSI, MALA, Geosoft y MiniSEED</b></li>
+            <li>Acceso inmediato con <b>Google o correo</b> + 30 días offline en campo sin dongles USB</li>
+            <li>Actualizaciones automáticas silenciosas y soporte técnico directo</li>
+          </ul>
+          <a class="btn btn-primary btn-full" id="btn-pro" href="#">Activar GeoWolf Pro</a>
+          <div class="p-note">Se amortiza desde tu primer estudio profesional · Cancela cuando quieras.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec sec-alt" id="faq">
+    <div class="wrap">
+      <div class="sec-hdr" data-reveal>
+        <span class="eyebrow eyebrow-dark">Preguntas Frecuentes</span>
+        <h2>Respuestas directas antes de empezar.</h2>
+      </div>
+      <div class="faq-list" data-reveal>
+        <details class="faq" open>
+          <summary>¿Cómo funciona el acceso y el trabajo sin internet en campo?</summary>
+          <p>Inicias sesión una sola vez con tu cuenta de Google o correo electrónico. GeoWolf valida tu suscripción automáticamente y guarda un pase seguro en tu equipo para trabajar 100 % offline en campo hasta por 30 días sin dongles USB.</p>
+        </details>
+        <details class="faq">
+          <summary>¿Puedo cancelar o solicitar reembolso si no es lo que necesito?</summary>
+          <p>Sí. Puedes cancelar tu suscripción en cualquier momento desde tu portal de cliente sin penalizaciones, y cuentas con garantía de reembolso de 14 días en tu primer pago.</p>
+        </details>
+        <details class="faq">
+          <summary>¿Qué compromiso implica ser Beta Tester gratuito?</summary>
+          <p>El programa Beta Tester ofrece acceso completo sin costo a cambio de tu participación activa: probar el software con tus datos, reportar cualquier error o bug usando el botón integrado de diagnóstico y compartir sugerencias de mejora.</p>
+        </details>
+        <details class="faq">
+          <summary>¿Es compatible con mis equipos de campo y con QGIS, AutoCAD y Google Earth?</summary>
+          <p>Sí. Lee nativamente Res2DInv (.dat), ABEM (.ohm), IRIS Syscal, SEG-2/SEG-Y, GSSI (.dzt), MALA (.rd3/.cor), Sensors &amp; Software (.dt1), Geosoft (.xyz) y MiniSEED (.mseed), además de tablas CSV/TXT. Exporta a Word APA 7, PDF, GeoTIFF para QGIS, AutoCAD (.dxf) y Google Earth (.kml).</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+      <span>GeoWolf · Suite Geofísica Modular · Diseñada para ingenieros y geocientíficos.</span>
+      <span style="display:flex; flex-wrap:wrap; gap:16px; font-size:13px;">
+        <a href="#" onclick="openLegalModal('terms'); return false;" style="color:inherit; text-decoration:underline;">Términos de Servicio</a>
+        <a href="#" onclick="openLegalModal('privacy'); return false;" style="color:inherit; text-decoration:underline;">Privacidad</a>
+        <a href="#" onclick="openLegalModal('refund'); return false;" style="color:inherit; text-decoration:underline;">Política de Reembolso</a>
+        <a id="footer-contact-link" href="mailto:contacto@geowolf.io" style="color:inherit; text-decoration:underline;">Soporte</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- MODAL LEGAL (TÉRMINOS, PRIVACIDAD Y REEMBOLSOS) -->
+  <div class="modal-bg" id="legal-modal" onclick="if(event.target===this) closeLegalModal()">
+    <div class="modal">
+      <h3 id="legal-title">Información Legal</h3>
+      <div id="legal-body" style="font-size:14px; line-height:1.6; color:#334155; max-height:60vh; overflow-y:auto; margin:12px 0;"></div>
+      <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeLegalModal()">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX ZOOM -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Vista ampliada de GeoWolf" />
+  </div>
+
+  <!-- MODAL FORMULARIO BETA TESTER -->
+  <div class="modal-bg" id="beta-modal" onclick="if(event.target===this) closeBetaModal()">
+    <div class="modal">
+      <h3>Solicitud de Membresía Beta Tester</h3>
+      <p>Completa este formulario para recibir tu acceso gratuito y unirte al grupo privado de pruebas de GeoWolf.</p>
+      <form id="beta-form">
+        <div class="field">
+          <label for="b-name">Nombre completo *</label>
+          <input id="b-name" required placeholder="Ej. Ing. Laura Gómez" />
+        </div>
+        <div class="field">
+          <label for="b-email">Correo electrónico *</label>
+          <input id="b-email" type="email" required placeholder="laura@consultora.com" />
+        </div>
+        <div class="field">
+          <label for="b-role">Perfil profesional *</label>
+          <select id="b-role">
+            <option>Consultor Geofísico / Geotécnico</option>
+            <option>Ingeniero Geólogo / Hidrogeólogo</option>
+            <option>Profesor / Investigador Universitario</option>
+            <option>Estudiante / Tesista</option>
+            <option>Empresa Constructora / Minera</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>¿Qué módulos planeas probar principalmente?</label>
+          <div class="methods-checks">
+            <label><input type="checkbox" name="b-mod" value="Geoeléctrica (ERT/IP/SEV)" checked /> Geoeléctrica (ERT/SEV)</label>
+            <label><input type="checkbox" name="b-mod" value="Sísmica (Refracción/MASW)" /> Sísmica (SRT/MASW)</label>
+            <label><input type="checkbox" name="b-mod" value="Georradar GPR" /> Georradar GPR</label>
+            <label><input type="checkbox" name="b-mod" value="Gravimetría/Magnetometría" /> Potenciales</label>
+            <label><input type="checkbox" name="b-mod" value="Sísmica Pasiva H/V" /> Sísmica Pasiva H/V</label>
+            <label><input type="checkbox" name="b-mod" value="Integración Territorial 3D" /> Territorial 3D</label>
+          </div>
+        </div>
+
+        <div class="commitment-box">
+          <label for="b-commit">
+            <input type="checkbox" id="b-commit" required />
+            <span>
+              <b>Compromiso de Beta Tester (obligatorio):</b> Confirmo estar consciente y acepto que, a cambio del acceso gratuito de prueba, es necesaria mi participación activa en la identificación y reporte de errores, bugs, fallos de interfaz y sugerencias de mejora para ayudar a perfeccionar GeoWolf.
+            </span>
+          </label>
+        </div>
+
+        <div id="beta-status" style="font-size:13px; color:#15803d; margin-top:8px; display:none;"></div>
+
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeBetaModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="beta-submit-btn">Aceptar compromiso y enviar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

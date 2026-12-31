@@ -1,0 +1,5 @@
+{
+  "version": "2.0.1",
+  "download_url": "https://github.com/TU_USUARIO/geowolf/releases/latest",
+  "notes": "GeoWolf v2.0.1: Mapa Base/Satélite corregido, SmartDataParser universal, Configuración con idioma ES/EN en vivo, H/V y Potenciales completos (Pasos 1-6), horizontes GPR por coherencia lateral, pestañas y suites ultrarrápidas, y diagnóstico de errores en 1 clic."
+}

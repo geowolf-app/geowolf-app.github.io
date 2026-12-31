@@ -1,0 +1,313 @@
+const SHOTS = {
+  ert: {
+    img: "assets/screenshots/02_ert_inversion.png",
+    title: "Geoeléctrica 2D / 4D (ERT · IP · SEV)",
+    desc: "Inversión 2.5D Q1 FEM con Jacobiano adjunto exacto, topografía real, índice DOI de Oldenburg & Li, Polarización Inducida (IP), monitoreo Time-Lapse 4D y lectura directa de ABEM (.ohm), IRIS Syscal y Res2DInv (.dat).",
+    specs: [
+      ["Solver", "2.5D Q1 FEM · IRLS L1/L2"],
+      ["Control de calidad", "k-NN MAD + AutoTuneEngine"],
+      ["Formatos", "ABEM .ohm · Syscal · .dat"],
+    ],
+  },
+  word: {
+    img: "assets/screenshots/07_word_apa_report.jpg",
+    title: "Informe Técnico Word (.docx) en Norma APA 7",
+    desc: "Documento editable listo para entregar al cliente o tesis: control de calidad estadístico, tablas de parámetros de inversión, figuras de resistividad y cargabilidad IP a 300–450 DPI, estratigrafía probable y referencias bibliográficas.",
+    specs: [
+      ["Formato", "Word .docx + PDF (APA 7)"],
+      ["Contenido", "QC · Inversión · IP · Estratigrafía"],
+      ["Edición", "100% editable en Microsoft Word"],
+    ],
+  },
+  report: {
+    img: "assets/screenshots/03_ert_reporte_apa.png",
+    title: "Interpretación, Maqueta Geológica y Reporte APA 7",
+    desc: "Genera secciones interpretadas con cartografía geológica integrada, litología editable por el ingeniero, recomendación analítica de perforación y exportación directa a Word (.docx), PDF, AutoCAD (.dxf) y Google Earth (.kml).",
+    specs: [
+      ["Entregables", "Word APA 7 · PDF · PNG 450 DPI"],
+      ["CAD y GIS", "AutoCAD .dxf · Google Earth .kml"],
+      ["3D", "Diagrama de Vallas + Correlación"],
+    ],
+  },
+  gpr: {
+    img: "assets/screenshots/04_gpr_bscan.png",
+    title: "Georradar GPR 2D / 3D (v(x,z) y C-Scan)",
+    desc: "Cadena DSP completa (Dewow, Background Removal, Time-0, ganancia SEC/AGC), calibración de hipérbolas, detección de horizontes por coherencia lateral, migración Stolt / Kirchhoff v(x,z) y cubos C-Scan 3D.",
+    specs: [
+      ["Migración", "Stolt f–k · Kirchhoff · Variable v(x,z)"],
+      ["Formatos", "GSSI .dzt · MALA .rd3 · Sensors .dt1"],
+      ["3D y GPS", "C-Scan Time-Slices + KML"],
+    ],
+  },
+  hv: {
+    img: "assets/screenshots/05_hv_nakamura.png",
+    title: "Sísmica Pasiva H/V Nakamura (SESAME 2004)",
+    desc: "Lectura nativa de registros triaxiales MiniSEED (.mseed) y SAF, rechazo automático de transitorios STA/LTA, suavizado Konno-Ohmachi, evaluación de los 6 criterios SESAME y mapa direccional azimutal 0°–180°.",
+    specs: [
+      ["Estándar", "6 Criterios SESAME (2004)"],
+      ["Formatos 3C", "MiniSEED (Steim-1/2) · SAF · CSV"],
+      ["Direccional", "Rotación compleja 0°–180°"],
+    ],
+  },
+  potentials: {
+    img: "assets/screenshots/06_potenciales_2d.png",
+    title: "Gravimetría y Magnetometría 2D (FFT + Talwani)",
+    desc: "Reducciones completas de campo (WGS84, Aire Libre, Bouguer, deriva), RTP, Señal Analítica, Derivada Vertical 1VD, Deconvolución de Euler 2D, modelado poligonal Talwani (1959) e inversión 2D regularizada.",
+    specs: [
+      ["Grillas", "Interpolación 2D + Filtros FFT"],
+      ["Modelado", "Polígonos exactos Talwani (1959)"],
+      ["Inversión", "Regularizada Li & Oldenburg"],
+    ],
+  },
+  hub: {
+    img: "assets/screenshots/01_hub_suites.png",
+    title: "Un solo espacio de trabajo para tus 6 módulos",
+    desc: "Abre múltiples proyectos en pestañas adaptativas, integra estudios multimétodo en el módulo Territorial 3D, alterna entre Modo Inteligente y Experto y trabaja en Español o Inglés al instante.",
+    specs: [
+      ["Módulos", "5 métodos + Integración Territorial 3D"],
+      ["Acceso", "Google OAuth + 30 días offline"],
+      ["Operación", "Nativo Windows · Auto-actualizable"],
+    ],
+  },
+};
+
+function setShot(key) {
+  const s = SHOTS[key];
+  if (!s) return;
+  document.querySelectorAll(".stage-tab").forEach((b) => {
+    b.classList.toggle("active", b.dataset.shot === key);
+  });
+  const img = document.getElementById("stage-img");
+  img.style.opacity = "0";
+  setTimeout(() => {
+    img.src = s.img;
+    img.alt = s.title;
+    img.style.opacity = "1";
+  }, 160);
+  document.getElementById("stage-title").textContent = s.title;
+  document.getElementById("stage-desc").textContent = s.desc;
+  document.getElementById("stage-specs").innerHTML = s.specs
+    .map(([k, v]) => `<div class="stage-spec"><span>${k}</span><strong>${v}</strong></div>`)
+    .join("");
+}
+
+function openLightbox(src) {
+  const lb = document.getElementById("lightbox");
+  document.getElementById("lightbox-img").src = src;
+  lb.classList.add("open");
+}
+function closeLightbox() {
+  document.getElementById("lightbox").classList.remove("open");
+}
+
+function updateCalculator() {
+  let oldTotal = 0;
+  document.querySelectorAll(".calc-check:checked").forEach((cb) => {
+    oldTotal += Number(cb.dataset.price || 0);
+  });
+  const gwPrice = 690;
+  document.getElementById("calc-old").textContent = `$${oldTotal.toLocaleString("en-US")} USD`;
+  const savePct = oldTotal > gwPrice ? Math.round(((oldTotal - gwPrice) / oldTotal) * 100) : 0;
+  document.getElementById("calc-save").textContent =
+    oldTotal > gwPrice
+      ? `Ahorras $${(oldTotal - gwPrice).toLocaleString("en-US")} USD (${savePct}%)`
+      : "Selecciona 1 o más métodos";
+}
+
+function setBilling(mode) {
+  document.querySelectorAll(".billing-btn").forEach((b) => b.classList.toggle("active", b.dataset.bill === mode));
+  const cfg = window.GEOWOLF_CONFIG || {};
+  const pAcad = document.getElementById("price-acad");
+  const pPro = document.getElementById("price-pro");
+  const btnAcad = document.getElementById("btn-acad");
+  const btnPro = document.getElementById("btn-pro");
+  if (mode === "monthly") {
+    pAcad.innerHTML = `$19 <span>USD / mes</span>`;
+    pPro.innerHTML = `$79 <span>USD / mes</span>`;
+    btnAcad.href = cfg.checkoutAcademicMonthly || "#";
+    btnPro.href = cfg.checkoutProMonthly || "#";
+  } else {
+    pAcad.innerHTML = `$99 <span>USD / año</span>`;
+    pPro.innerHTML = `$690 <span>USD / año</span>`;
+    btnAcad.href = cfg.checkoutAcademicYearly || "#";
+    btnPro.href = cfg.checkoutProYearly || "#";
+  }
+}
+
+function openBetaModal() {
+  const st = document.getElementById("beta-status");
+  if (st) st.style.display = "none";
+  document.getElementById("beta-modal").classList.add("open");
+}
+function closeBetaModal() {
+  document.getElementById("beta-modal").classList.remove("open");
+}
+
+async function submitBetaRequest(e) {
+  e.preventDefault();
+  const cfg = window.GEOWOLF_CONFIG || {};
+  const commit = document.getElementById("b-commit");
+  if (!commit || !commit.checked) {
+    commit?.focus();
+    return;
+  }
+
+  const name = document.getElementById("b-name").value.trim();
+  const email = document.getElementById("b-email").value.trim();
+  const midEl = document.getElementById("b-mid");
+  const mid = midEl ? (midEl.value.trim() || "Activación por cuenta Google/Correo") : "Activación por cuenta Google/Correo";
+  const role = document.getElementById("b-role").value;
+  const mods = Array.from(document.querySelectorAll('input[name="b-mod"]:checked')).map((el) => el.value);
+  const commitmentText =
+    "ACEPTADO: Estoy consciente de que es necesaria mi participación activa en la identificación y reporte de errores, bugs y mejoras de GeoWolf.";
+
+  const payload = {
+    nombre: name,
+    correo: email,
+    perfil: role,
+    modulos: mods.join(", ") || "Todos",
+    machine_id: mid,
+    compromiso_beta: commitmentText,
+    version: cfg.version || "2.0",
+  };
+
+  if (cfg.betaFormEndpoint) {
+    const btn = document.getElementById("beta-submit-btn");
+    const st = document.getElementById("beta-status");
+    btn.disabled = true;
+    btn.textContent = "Enviando…";
+    try {
+      const resp = await fetch(cfg.betaFormEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (resp.ok) {
+        st.style.display = "block";
+        st.textContent = "✓ Solicitud enviada con éxito. Revisaremos tus datos y te contactaremos por correo.";
+        document.getElementById("beta-form").reset();
+        setTimeout(() => closeBetaModal(), 2400);
+        return;
+      }
+    } catch (_err) {
+      // Fallback a correo/WhatsApp
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Aceptar compromiso y enviar";
+    }
+  }
+
+  const text =
+    `Solicitud de Membresía Beta Tester — GeoWolf v${cfg.version || "2.0"}\n` +
+    `Nombre: ${name}\n` +
+    `Correo: ${email}\n` +
+    `Perfil: ${role}\n` +
+    `Módulos a probar: ${payload.modulos}\n` +
+    `ID de equipo: ${mid}\n` +
+    `Compromiso: ${commitmentText}`;
+
+  if (cfg.whatsappNumber) {
+    window.open(`https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank");
+  } else {
+    const subj = encodeURIComponent("Solicitud Beta Tester (Compromiso Aceptado) — GeoWolf");
+    window.location.href = `mailto:${cfg.contactEmail || "contacto@geowolf.io"}?subject=${subj}&body=${encodeURIComponent(text)}`;
+  }
+  closeBetaModal();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const cfg = window.GEOWOLF_CONFIG || {};
+  document.querySelectorAll(".js-download-btn").forEach((el) => (el.href = cfg.downloadWindowsUrl || "#"));
+
+  // Navbar light/dark transition on scroll + subtle hero parallax
+  const nav = document.getElementById("main-nav");
+  const heroBg = document.getElementById("hero-bg");
+  window.addEventListener(
+    "scroll",
+    () => {
+      const y = window.scrollY;
+      nav.classList.toggle("scrolled", y > 64);
+      if (heroBg && y < 900) {
+        heroBg.style.transform = `scale(${1.04 + y * 0.00012}) translateY(${y * 0.14}px)`;
+      }
+    },
+    { passive: true }
+  );
+
+  // Scroll-reveal choreography
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) {
+          en.target.classList.add("is-visible");
+          obs.unobserve(en.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll("[data-reveal]").forEach((el) => obs.observe(el));
+
+  // Interactive screenshot stage + Lightbox zoom
+  document.querySelectorAll(".stage-tab").forEach((b) => b.addEventListener("click", () => setShot(b.dataset.shot)));
+  document.getElementById("stage-zoom-trigger").addEventListener("click", () => {
+    openLightbox(document.getElementById("stage-img").src);
+  });
+  document.querySelectorAll(".js-lightbox").forEach((card) => {
+    card.addEventListener("click", () => openLightbox(card.dataset.src));
+  });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key === "Escape") {
+      closeLightbox();
+      closeBetaModal();
+      closeLegalModal();
+    }
+  });
+
+  const contactLink = document.getElementById("footer-contact-link");
+  if (contactLink && (window.GEOWOLF_CONFIG || {}).contactEmail) {
+    contactLink.href = `mailto:${window.GEOWOLF_CONFIG.contactEmail}`;
+  }
+
+  document.querySelectorAll(".calc-check").forEach((c) => c.addEventListener("change", updateCalculator));
+  document.querySelectorAll(".billing-btn").forEach((b) => b.addEventListener("click", () => setBilling(b.dataset.bill)));
+  document.getElementById("beta-form").addEventListener("submit", submitBetaRequest);
+
+  setShot("ert");
+  updateCalculator();
+  setBilling("yearly");
+});
+
+const LEGAL_TEXTS = {
+  terms: {
+    title: "Términos de Servicio — GeoWolf",
+    html: `<p><b>1. Licencia de uso:</b> GeoWolf otorga una licencia no exclusiva, revocable e intransferible para instalar y utilizar la aplicación de escritorio en hasta 2 equipos vinculados a tu cuenta mientras tu suscripción permanezca activa.</p>
+<p><b>2. Planes:</b> El plan <b>Académico</b> es de uso estrictamente educativo, docente o de investigación sin fines comerciales. El plan <b>GeoWolf Pro</b> autoriza uso comercial ilimitado y generación de entregables Marca Blanca.</p>
+<p><b>3. Responsabilidad técnica:</b> GeoWolf es una herramienta de análisis e inversión geofísica. La validación geológica, geotécnica o de obra civil corresponde siempre al ingeniero responsable del proyecto.</p>
+<p><b>4. Cancelación:</b> Puedes cancelar la renovación automática en cualquier momento desde tu portal de cliente sin cargos adicionales.</p>`,
+  },
+  privacy: {
+    title: "Política de Privacidad — GeoWolf",
+    html: `<p><b>1. Datos de tus proyectos:</b> Todos tus archivos geofísicos, inversiones, mapas y reportes se procesan <b>localmente en tu computadora</b>. GeoWolf no sube ni almacena tus datos de campo en servidores externos.</p>
+<p><b>2. Datos de cuenta:</b> Únicamente almacenamos tu correo electrónico y el estado de tu suscripción (vía Supabase Auth y Lemon Squeezy) para habilitar el inicio de sesión con Google o correo y sincronizar tu membresía.</p>
+<p><b>3. Pagos:</b> Los cobros con tarjeta o PayPal son procesados de forma segura por nuestro Merchant of Record (Lemon Squeezy); GeoWolf nunca tiene acceso a los números de tu tarjeta.</p>`,
+  },
+  refund: {
+    title: "Política de Reembolso — GeoWolf",
+    html: `<p><b>Garantía de 14 días:</b> Si adquieres una suscripción de GeoWolf (Académico o Pro) y el software no cumple tus expectativas técnicas, puedes solicitar el reembolso total de tu primer pago dentro de los primeros <b>14 días naturales</b> escribiendo a nuestro correo de soporte con el correo de tu compra.</p>
+<p><b>Renovaciones:</b> Puedes cancelar tu suscripción antes de la fecha de renovación directamente desde tu enlace de gestión de suscripción para evitar cargos futuros.</p>`,
+  },
+};
+
+function openLegalModal(kind) {
+  const item = LEGAL_TEXTS[kind];
+  if (!item) return;
+  document.getElementById("legal-title").textContent = item.title;
+  document.getElementById("legal-body").innerHTML = item.html;
+  document.getElementById("legal-modal").classList.add("open");
+}
+
+function closeLegalModal() {
+  const el = document.getElementById("legal-modal");
+  if (el) el.classList.remove("open");
+}
