@@ -106,9 +106,21 @@
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
       background: rgba(11, 15, 20, 0.96); backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr);
+      display: grid; grid-template-columns: repeat(5, 1fr);
       padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
     }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .fpill {
+      border: 1px solid var(--border); background: var(--card2); color: var(--muted);
+      border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .fpill.active { background: var(--accent); color: #082F49; border-color: var(--accent); }
+    .pill-nuevo { background: rgba(148,163,184,.18); color: #CBD5E1; }
+    .pill-invitado_beta { background: rgba(34,197,94,.16); color: #4ADE80; }
+    .pill-invitado_pro { background: rgba(56,189,248,.16); color: #38BDF8; }
+    .pill-en_platica { background: rgba(245,158,11,.18); color: #FBBF24; }
+    .pill-cliente { background: rgba(16,185,129,.28); color: #34D399; }
+    .pill-descartado { background: rgba(239,68,68,.16); color: #F87171; }
     .nav-btn {
       background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600;
       display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 2px; cursor: pointer;
@@ -226,6 +238,62 @@
       <input id="m-search" type="search" placeholder="Buscar por correo o plan…" oninput="renderMembers()" />
       <div id="list-members"></div>
     </section>
+
+    <!-- TAB 5: CARTERA DE PROSPECTOS (CRM MÓVIL) -->
+    <section id="tab-prospects" class="hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div class="sec-title" style="margin:0;"><span>Cartera de Prospectos</span>&nbsp;<span id="cnt-prosp-lbl">0</span></div>
+        <button class="btn btn-sm btn-primary" onclick="toggleAddProspect()">+ Nuevo prospecto</button>
+      </div>
+
+      <div class="card hidden" id="add-prospect-box">
+        <div class="card-title" style="margin-bottom:8px;">Agregar prospecto a la cartera</div>
+        <input id="pr-name" placeholder="Nombre de empresa o ingeniero *" />
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <select id="pr-region">
+            <option value="puebla">Puebla</option>
+            <option value="mexico">Todo México</option>
+            <option value="hispano">Habla Hispana</option>
+            <option value="ingles">Inglés (US/CA/UK/AU)</option>
+          </select>
+          <input id="pr-city" placeholder="Ciudad / País" />
+        </div>
+        <input id="pr-spec" placeholder="Especialidad (ERT, Sísmica, GPR, Pozos…)" />
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <input id="pr-phone" placeholder="Teléfono / WhatsApp (+52…)" />
+          <input id="pr-email" type="email" placeholder="Correo electrónico" />
+        </div>
+        <input id="pr-web" placeholder="Sitio web (https://…)" />
+        <input id="pr-notes" placeholder="Notas rápidas" />
+        <div class="card-actions">
+          <button class="btn btn-green btn-sm" onclick="saveNewProspect()">Guardar prospecto</button>
+          <button class="btn btn-sm" onclick="toggleAddProspect()">Cancelar</button>
+        </div>
+      </div>
+
+      <div class="filter-pills" id="region-pills">
+        <button class="fpill active" data-reg="all" onclick="setProspectRegion('all')">Todos</button>
+        <button class="fpill" data-reg="puebla" onclick="setProspectRegion('puebla')">Puebla</button>
+        <button class="fpill" data-reg="mexico" onclick="setProspectRegion('mexico')">México</button>
+        <button class="fpill" data-reg="hispano" onclick="setProspectRegion('hispano')">Hispano</button>
+        <button class="fpill" data-reg="ingles" onclick="setProspectRegion('ingles')">Inglés</button>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 150px; gap:8px;">
+        <input id="pr-search" type="search" placeholder="Buscar empresa, ciudad, método…" oninput="renderProspects()" />
+        <select id="pr-status-filter" onchange="renderProspects()">
+          <option value="all">Todos estados</option>
+          <option value="nuevo">Nuevo</option>
+          <option value="invitado_beta">Invitado Beta</option>
+          <option value="invitado_pro">Invitado Pro</option>
+          <option value="en_platica">En plática</option>
+          <option value="cliente">Cliente</option>
+          <option value="descartado">Descartado</option>
+        </select>
+      </div>
+
+      <div id="list-prospects"></div>
+    </section>
   </main>
 
   <nav class="bottom-nav hidden" id="bottom-nav">
@@ -243,6 +311,9 @@
     <button class="nav-btn" data-tab="members" onclick="switchTab('members')">
       <span style="font-size:17px;">👥</span><span>Clientes</span>
     </button>
+    <button class="nav-btn" data-tab="prospects" onclick="switchTab('prospects')">
+      <span style="font-size:17px;">🎯</span><span>Cartera</span>
+    </button>
   </nav>
 
   <script>
@@ -252,7 +323,8 @@
 
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
     let currentSession = null;
-    let stateData = { memberships: [], beta_requests: [], academic_requests: [], sales_events: [], ntfy_topic: "" };
+    let stateData = { memberships: [], beta_requests: [], academic_requests: [], sales_events: [], prospects: [], ntfy_topic: "" };
+    let prospectRegionFilter = "all";
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("sw.js").catch(() => {});
@@ -326,6 +398,7 @@
         renderAcademic();
         renderSales();
         renderMembers();
+        renderProspects();
       } catch (err) {
         document.getElementById("view-login").classList.remove("hidden");
         document.getElementById("view-app").classList.add("hidden");
@@ -485,10 +558,179 @@
     }
 
     function switchTab(name) {
-      ["beta", "academic", "sales", "members"].forEach((t) => {
+      ["beta", "academic", "sales", "members", "prospects"].forEach((t) => {
         document.getElementById(`tab-${t}`).classList.toggle("hidden", t !== name);
       });
       document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === name));
+    }
+
+    function toggleAddProspect() {
+      document.getElementById("add-prospect-box").classList.toggle("hidden");
+    }
+
+    function setProspectRegion(reg) {
+      prospectRegionFilter = reg;
+      document.querySelectorAll("#region-pills .fpill").forEach((b) => b.classList.toggle("active", b.dataset.reg === reg));
+      renderProspects();
+    }
+
+    function buildInviteCopy(p, kind) {
+      const isEn = p.region === "ingles";
+      if (kind === "beta") {
+        if (isEn) {
+          return {
+            subject: `Invitation: 1-Month Free GeoWolf Geophysics Beta (+3 Months Pro Free)`,
+            body: `Hi ${p.name} team,\n\nWe developed GeoWolf — a native Windows desktop suite combining 6 geophysical modules in one platform (2.5D FEM ERT/IP/SEV, Seismic Refraction & MASW, GPR 2D/3D, Gravity/Magnetics, Passive H/V Nakamura, and Multi-Method 3D Territorial Integration) with automated APA 7 Word/PDF reports and QGIS/AutoCAD exports.\n\nWe'd love to invite your team to our 1-month free Beta Tester program. After sharing feedback/test feedback, you receive 3 additional months of GeoWolf Pro completely free.\n\nExplore & request Beta access here: https://geowolf-app.github.io/\n\nBest regards,\nGeoWolf Team`,
+          };
+        }
+        return {
+          subject: `Invitación Beta gratuita (1 mes + 3 meses Pro) — GeoWolf Suite Geofísica`,
+          body: `¡Hola equipo de ${p.name}!\n\nDesarrollamos GeoWolf, una suite geofísica nativa para Windows que integra 6 módulos en una sola plataforma (Geoeléctrica 2.5D FEM ERT/IP/SEV, Sísmica Refracción y MASW, Georradar GPR 2D/3D, Gravimetría/Magnetometría, Sísmica Pasiva H/V e Integración Territorial 3D) con reportes automáticos Word APA 7 / PDF y exportación a QGIS, AutoCAD y Google Earth.\n\nNos encantaría invitarlos a probarla GRATIS 1 mes como Beta Testers. Al comprobar su colaboración (comentarios o datos de prueba), reciben 3 meses gratis de GeoWolf Pro.\n\nPueden verla y registrarse aquí: https://geowolf-app.github.io/\n\n¡Saludos!`,
+        };
+      }
+      if (isEn) {
+        return {
+          subject: `GeoWolf — All-in-One 6-Module Geophysics Suite (Pro & Team Plans)`,
+          body: `Hi ${p.name} team,\n\nIf your team runs ERT/IP, Seismic Refraction/MASW, GPR, Gravity/Magnetics, or H/V surveys, we built GeoWolf to replace fragmented legacy software in one fast native Windows suite — with direct ABEM/Syscal/Res2DInv/SEG-2/GSSI/MALA/MiniSEED import, 3D multi-method correlation, white-label Word/PDF reports, and QGIS/AutoCAD export.\n\nGeoWolf Pro ($999/yr or $119/mo) & Team/Despacho 3-seat ($2,499/yr) are now live — 30-day offline field operation with no USB dongles.\n\nCheck it out here: https://geowolf-app.github.io/\n\nBest regards,\nGeoWolf Team`,
+        };
+      }
+      return {
+        subject: `GeoWolf Pro / Despacho — 6 módulos geofísicos + reportes Word Marca Blanca`,
+        body: `¡Hola equipo de ${p.name}!\n\nLes compartimos GeoWolf, la suite geofísica nativa que reúne 6 módulos completos (ERT 2.5D FEM / IP / SEV, Sísmica Refracción y MASW, GPR 2D/3D, Grav/Mag, H/V Nakamura e Integración Territorial 3D) con lectura directa de ABEM, Syscal, Res2DInv, SEG-2, GSSI, MALA y MiniSEED, reportes automáticos Marca Blanca en Word APA 7 / PDF y exportación a QGIS, AutoCAD y Google Earth.\n\nContamos con plan GeoWolf Pro ($119 USD/mes o $999 USD/año) y Plan Despacho para 3 ingenieros ($299 USD/mes o $2,499 USD/año), con 30 días offline en campo sin dongles USB.\n\nConózcanla aquí: https://geowolf-app.github.io/\n\nQuedamos atentos para cualquier demo o duda.`,
+      };
+    }
+
+    async function sendProspectInvite(id, channel, kind) {
+      const p = (stateData.prospects || []).find((x) => x.id === id);
+      if (!p) return;
+      const copy = buildInviteCopy(p, kind);
+      const nextStatus = kind === "beta" ? "invitado_beta" : "invitado_pro";
+      if (channel === "wa") {
+        const url = waUrl(p.phone, copy.body);
+        if (!url) { showToast("Este prospecto no tiene teléfono registrado."); return; }
+        window.open(url, "_blank");
+      } else {
+        if (!p.email) { showToast("Este prospecto no tiene correo registrado."); return; }
+        window.location.href = `mailto:${encodeURIComponent(p.email)}?subject=${encodeURIComponent(copy.subject)}&body=${encodeURIComponent(copy.body)}`;
+      }
+      try {
+        await callAdmin({ action: "update_prospect_status", id, status: nextStatus, mark_contacted: true });
+        p.status = nextStatus;
+        p.last_contacted_at = new Date().toISOString();
+        renderProspects();
+        showToast(`Marcado como ${nextStatus.replace("_", " ")} ✓`);
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function changeProspectStatus(id, status) {
+      try {
+        await callAdmin({ action: "update_prospect_status", id, status });
+        const p = (stateData.prospects || []).find((x) => x.id === id);
+        if (p) p.status = status;
+        renderProspects();
+        showToast("Estado actualizado ✓");
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function saveNewProspect() {
+      const name = document.getElementById("pr-name").value.trim();
+      if (!name) { showToast("Escribe el nombre de la empresa o contacto."); return; }
+      const region = document.getElementById("pr-region").value;
+      const city = document.getElementById("pr-city").value.trim();
+      const country = region === "puebla" || region === "mexico" ? "México" : (city || region);
+      try {
+        const r = await callAdmin({
+          action: "upsert_prospect",
+          name,
+          region,
+          country,
+          city,
+          specialty: document.getElementById("pr-spec").value.trim(),
+          phone: document.getElementById("pr-phone").value.trim(),
+          email: document.getElementById("pr-email").value.trim(),
+          website: document.getElementById("pr-web").value.trim(),
+          notes: document.getElementById("pr-notes").value.trim(),
+        });
+        ["pr-name","pr-city","pr-spec","pr-phone","pr-email","pr-web","pr-notes"].forEach((k) => { document.getElementById(k).value = ""; });
+        document.getElementById("add-prospect-box").classList.add("hidden");
+        showToast(r.message);
+        loadDashboard();
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function deleteProspect(id, name) {
+      if (!confirm(`¿Eliminar "${name}" de la cartera?`)) return;
+      try {
+        await callAdmin({ action: "delete_prospect", id });
+        showToast("Prospecto eliminado.");
+        loadDashboard();
+      } catch (e) { showToast(e.message); }
+    }
+
+    function renderProspects() {
+      const all = stateData.prospects || [];
+      const q = (document.getElementById("pr-search")?.value || "").trim().toLowerCase();
+      const stFilt = document.getElementById("pr-status-filter")?.value || "all";
+      const regLabels = { puebla: "Puebla", mexico: "México", hispano: "Hispano", ingles: "Inglés" };
+
+      // Actualizar contadores en pills de región
+      const counts = { all: all.length, puebla: 0, mexico: 0, hispano: 0, ingles: 0 };
+      all.forEach((p) => { if (counts[p.region] !== undefined) counts[p.region]++; });
+      document.querySelectorAll("#region-pills .fpill").forEach((b) => {
+        const rk = b.dataset.reg;
+        const base = rk === "all" ? "Todos" : regLabels[rk];
+        b.textContent = `${base} (${counts[rk] || 0})`;
+      });
+
+      const items = all.filter((p) => {
+        if (prospectRegionFilter !== "all" && p.region !== prospectRegionFilter) return false;
+        if (stFilt !== "all" && p.status !== stFilt) return false;
+        if (q) {
+          const hay = `${p.name} ${p.city} ${p.country} ${p.specialty} ${p.phone} ${p.email} ${p.notes}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      document.getElementById("cnt-prosp-lbl").textContent = `(${items.length})`;
+      const el = document.getElementById("list-prospects");
+      if (!items.length) {
+        el.innerHTML = `<div class="card"><div class="card-sub">No hay prospectos con ese filtro.</div></div>`;
+        return;
+      }
+      el.innerHTML = items.map((p) => {
+        const stLbl = String(p.status || "nuevo").replace("_", " ");
+        return `
+        <div class="card">
+          <div class="card-top">
+            <div>
+              <div class="card-title">${esc(p.name)}</div>
+              <div class="card-sub">${esc(regLabels[p.region] || p.region)} · ${esc(p.city || p.country)}</div>
+            </div>
+            <span class="pill pill-${esc(p.status || 'nuevo')}">${esc(stLbl)}</span>
+          </div>
+          <div class="card-meta">
+            ${p.specialty ? `<b>Métodos:</b> ${esc(p.specialty)}<br/>` : ""}
+            ${p.phone ? `📱 ${esc(p.phone)}` : ""}${p.phone && p.email ? " · " : ""}${p.email ? `✉️ ${esc(p.email)}` : ""}
+            ${p.notes ? `<br/><span style="color:#94A3B8;">${esc(p.notes)}</span>` : ""}
+            ${p.last_contacted_at ? `<br/><span style="color:#38BDF8;">Último contacto: ${fmtDate(p.last_contacted_at)}</span>` : ""}
+          </div>
+          <div class="card-actions">
+            ${p.phone ? `<button class="btn btn-green btn-sm" onclick="sendProspectInvite('${esc(p.id)}','wa','beta')">🧪 WA Beta</button>` : ""}
+            ${p.phone ? `<button class="btn btn-primary btn-sm" onclick="sendProspectInvite('${esc(p.id)}','wa','pro')">💼 WA Pro</button>` : ""}
+            ${p.email ? `<button class="btn btn-sm" onclick="sendProspectInvite('${esc(p.id)}','email','beta')">✉️ Correo Beta</button>` : ""}
+            ${p.email ? `<button class="btn btn-sm" onclick="sendProspectInvite('${esc(p.id)}','email','pro')">✉️ Correo Pro</button>` : ""}
+            ${p.website ? `<a class="btn btn-sm" href="${esc(p.website)}" target="_blank" style="text-decoration:none;">🌐 Web</a>` : ""}
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; margin-top:10px;">
+            <select style="margin:0; padding:6px 8px; font-size:12px; flex:1;" onchange="changeProspectStatus('${esc(p.id)}', this.value)">
+              ${["nuevo","invitado_beta","invitado_pro","en_platica","cliente","descartado"].map((st) =>
+                `<option value="${st}" ${p.status === st ? "selected" : ""}>Estado: ${st.replace("_"," ")}</option>`
+              ).join("")}
+            </select>
+            <button class="btn btn-red btn-sm" onclick="deleteProspect('${esc(p.id)}','${esc(p.name)}')">🗑</button>
+          </div>
+        </div>`;
+      }).join("");
     }
 
     async function approveBeta(id, email) {
