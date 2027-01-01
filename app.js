@@ -1,6 +1,6 @@
 const SHOTS = {
   ert: {
-    img: "assets/screenshots/02_ert_inversion.png",
+    img: "assets/screenshots/02_ert_inversion.png?v=8",
     title: "Geoeléctrica 2D / 4D (ERT · IP · SEV)",
     desc: "Inversión 2.5D Q1 FEM con Jacobiano adjunto exacto, topografía real, índice DOI de Oldenburg & Li, Polarización Inducida (IP), monitoreo Time-Lapse 4D y lectura directa de ABEM (.ohm), IRIS Syscal y Res2DInv (.dat).",
     specs: [
@@ -9,14 +9,24 @@ const SHOTS = {
       ["Formatos", "ABEM .ohm · Syscal · .dat"],
     ],
   },
+  territorial: {
+    img: "assets/screenshots/08_territorial_3d.png?v=8",
+    title: "Integración Territorial 2D / 3D Multi-Proyecto",
+    desc: "Combina proyectos de distintos métodos en una sola malla UTM con simbología interpretativa en vivo, curvas de nivel topográficas (m s.n.m.), Superficie 3D sobre relieve real, exportación GeoTIFF para QGIS y reporte integrado.",
+    specs: [
+      ["Correlación", "Malla UTM Multi-Método 2D/3D"],
+      ["Topografía", "Curvas m s.n.m. + Superficie 3D"],
+      ["GIS", "GeoTIFF nativo para QGIS / ArcGIS"],
+    ],
+  },
   word: {
-    img: "assets/screenshots/07_word_apa_report.jpg",
-    title: "Informe Técnico Word (.docx) en Norma APA 7",
-    desc: "Documento editable listo para entregar al cliente o tesis: control de calidad estadístico, tablas de parámetros de inversión, figuras de resistividad y cargabilidad IP a 300–450 DPI, estratigrafía probable y referencias bibliográficas.",
+    img: "assets/screenshots/07_word_apa_report.jpg?v=8",
+    title: "Láminas Técnicas y Reporte Word APA 7 Marca Blanca",
+    desc: "Figuras editoriales listas para entregar al cliente: Diagrama de Vallas 3D con brújula HUD, barra de escala y simbología interpretativa + Mapas Territoriales 2D sobre fondo blanco con escala UTM y personalización Marca Blanca.",
     specs: [
       ["Formato", "Word .docx + PDF (APA 7)"],
-      ["Contenido", "QC · Inversión · IP · Estratigrafía"],
-      ["Edición", "100% editable en Microsoft Word"],
+      ["Marca Blanca", "Tu logotipo, consultora y cédula"],
+      ["Calidad", "Figuras vectoriales 300–450 DPI"],
     ],
   },
   report: {
