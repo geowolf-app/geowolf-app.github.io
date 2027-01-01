@@ -361,7 +361,7 @@
       el.innerHTML = items.map((r) => {
         const waBeta = waUrl(
           r.phone,
-          `¡Hola ${r.full_name}! Ya autorizamos tu acceso Beta Tester a GeoWolf. Descárgalo en https://geowolf-app.github.io/ e inicia sesión con Google usando ${r.email}. Cualquier bug o sugerencia me escribes por aquí.`
+          `¡Hola ${r.full_name}! Ya autorizamos tu acceso Beta Tester a GeoWolf por 1 mes (30 días). Descárgalo en https://geowolf-app.github.io/ e inicia sesión con Google usando ${r.email}. Al comprobar tu colaboración (reportes de bugs, datos de prueba y sugerencias) te activamos 3 meses gratis de GeoWolf Pro.`
         );
         return `
         <div class="card">
@@ -380,9 +380,11 @@
           </div>
           <div class="card-actions">
             ${r.status === "pending" ? `
-              <button class="btn btn-green btn-sm" onclick="approveBeta('${esc(r.id)}','${esc(r.email)}')">✓ Autorizar y dar acceso</button>
+              <button class="btn btn-green btn-sm" onclick="approveBeta('${esc(r.id)}','${esc(r.email)}')">✓ Autorizar 1 mes Beta</button>
               <button class="btn btn-red btn-sm" onclick="rejectBeta('${esc(r.id)}')">Rechazar</button>
-            ` : ""}
+            ` : (r.status === "approved" ? `
+              <button class="btn btn-primary btn-sm" onclick="rewardBetaPro('${esc(r.email)}')">🎁 Premiar +3 meses Pro</button>
+            ` : "")}
             ${waBeta ? `<a class="btn btn-sm" href="${waBeta}" target="_blank" style="text-decoration:none;">💬 WhatsApp</a>` : ""}
           </div>
         </div>`;
@@ -492,6 +494,15 @@
     async function approveBeta(id, email) {
       try {
         const r = await callAdmin({ action: "approve_beta", id, email });
+        showToast(r.message);
+        loadDashboard();
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function rewardBetaPro(email) {
+      if (!confirm(`¿Confirmas otorgar 3 meses gratis de GeoWolf Pro a ${email} por su colaboración Beta?`)) return;
+      try {
+        const r = await callAdmin({ action: "reward_beta_pro", email });
         showToast(r.message);
         loadDashboard();
       } catch (e) { showToast(e.message); }
