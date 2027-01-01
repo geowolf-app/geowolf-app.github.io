@@ -131,12 +131,11 @@ function setBilling(mode) {
   document.querySelectorAll(".billing-btn").forEach((b) => b.classList.toggle("active", b.dataset.bill === mode));
   const pAcad = document.getElementById("price-acad");
   const pPro = document.getElementById("price-pro");
+  pAcad.innerHTML = `$99 <span>USD / semestre</span>`;
   if (mode === "monthly") {
-    pAcad.innerHTML = `$19 <span>USD / mes</span>`;
-    pPro.innerHTML = `$99 <span>USD / mes</span>`;
+    pPro.innerHTML = `<s style="font-size:22px;font-weight:600;color:#64748b;margin-right:8px;">$119</s>$99 <span>USD / mes</span>`;
   } else {
-    pAcad.innerHTML = `$99 <span>USD / año</span>`;
-    pPro.innerHTML = `$799 <span>USD / año</span>`;
+    pPro.innerHTML = `<s style="font-size:22px;font-weight:600;color:#64748b;margin-right:8px;">$1,199</s>$799 <span>USD / año</span>`;
   }
 }
 
@@ -437,8 +436,8 @@ function openProModal() {
   if (sum) {
     sum.textContent =
       currentBillingMode === "monthly"
-        ? "Plan seleccionado: GeoWolf Pro Mensual ($99 USD / mes)"
-        : "Plan seleccionado: GeoWolf Pro Anual ($799 USD / año — ahorra 33%)";
+        ? "Plan seleccionado: GeoWolf Pro Mensual ($99 USD / mes · Precio de lanzamiento, lista $119)"
+        : "Plan seleccionado: GeoWolf Pro Anual ($799 USD / año · Precio de lanzamiento, lista $1,199)";
   }
   const el = document.getElementById("pro-modal");
   if (el) el.classList.add("open");

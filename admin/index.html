@@ -400,7 +400,7 @@
       el.innerHTML = items.map((r) => {
         const waAcad = waUrl(
           r.phone,
-          `¡Hola ${r.full_name}! Tu credencial escolar fue aprobada para GeoWolf Académico.\n\nActiva tu plan aquí:\n• Anual ($99 USD/año): https://buy.stripe.com/cNi8wRajveqa5KB6zw7kc03\n• Mensual ($19 USD/mes): https://buy.stripe.com/eVqaEZ0IVbdY5KBaPM7kc02\n\nDespués inicia sesión en GeoWolf con ${r.email}.`
+          `¡Hola ${r.full_name}! Tu credencial escolar fue aprobada para GeoWolf Académico.\n\nActiva tu plan semestral ($99 USD / semestre) aquí:\nhttps://buy.stripe.com/bJe00lezLeqa7SJ7DA7kc06\n\nDespués inicia sesión en GeoWolf con ${r.email}.`
         );
         return `
         <div class="card">
@@ -508,17 +508,18 @@
     async function approveAcademic(id, email) {
       try {
         const r = await callAdmin({ action: "approve_academic", id, email });
-        const txt = `¡Hola! Tu credencial escolar fue aprobada para GeoWolf Académico.\n\nActiva tu plan aquí:\n• Anual ($99 USD/año): ${r.checkout_academic_yearly}\n• Mensual ($19 USD/mes): ${r.checkout_academic_monthly}`;
-        try { await navigator.clipboard.writeText(txt); showToast("Aprobado · Mensaje con links copiado ✓"); }
+        const link = r.checkout_academic_semestral || r.checkout_academic_yearly || "https://buy.stripe.com/bJe00lezLeqa7SJ7DA7kc06";
+        const txt = `¡Hola! Tu credencial escolar fue aprobada para GeoWolf Académico.\n\nActiva tu plan semestral ($99 USD / semestre) aquí:\n${link}\n\nDespués inicia sesión en GeoWolf con ${email}.`;
+        try { await navigator.clipboard.writeText(txt); showToast("Aprobado · Mensaje con link copiado ✓"); }
         catch { showToast(r.message); }
         loadDashboard();
       } catch (e) { showToast(e.message); }
     }
 
     async function copyAcademicLink(email) {
-      const txt = `¡Hola! Tu credencial escolar fue aprobada para GeoWolf Académico.\n\nActiva tu plan aquí:\n• Anual ($99 USD/año): https://buy.stripe.com/cNi8wRajveqa5KB6zw7kc03\n• Mensual ($19 USD/mes): https://buy.stripe.com/eVqaEZ0IVbdY5KBaPM7kc02`;
+      const txt = `¡Hola! Tu credencial escolar fue aprobada para GeoWolf Académico.\n\nActiva tu plan semestral ($99 USD / semestre) aquí:\nhttps://buy.stripe.com/bJe00lezLeqa7SJ7DA7kc06\n\nDespués inicia sesión en GeoWolf con ${email}.`;
       try { await navigator.clipboard.writeText(txt); showToast(`Mensaje copiado para ${email} ✓`); }
-      catch { showToast("Copia los links desde Stripe."); }
+      catch { showToast("Copia el link desde Stripe."); }
     }
 
     async function rejectAcademic(id) {
