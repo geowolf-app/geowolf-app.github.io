@@ -114,22 +114,26 @@ function updateCalculator() {
       : "Selecciona 1 o más métodos";
 }
 
+let currentBillingMode = "yearly";
+
 function setBilling(mode) {
+  currentBillingMode = mode;
   document.querySelectorAll(".billing-btn").forEach((b) => b.classList.toggle("active", b.dataset.bill === mode));
-  const cfg = window.GEOWOLF_CONFIG || {};
   const pAcad = document.getElementById("price-acad");
   const pPro = document.getElementById("price-pro");
-  const btnAcad = document.getElementById("btn-acad");
-  const btnPro = document.getElementById("btn-pro");
   if (mode === "monthly") {
     pAcad.innerHTML = `$19 <span>USD / mes</span>`;
     pPro.innerHTML = `$99 <span>USD / mes</span>`;
-    btnPro.href = cfg.checkoutProMonthly || "#";
   } else {
     pAcad.innerHTML = `$99 <span>USD / año</span>`;
     pPro.innerHTML = `$799 <span>USD / año</span>`;
-    btnPro.href = cfg.checkoutProYearly || "#";
   }
+}
+
+function buildFullPhone(ladaId, phoneId) {
+  const lada = (document.getElementById(ladaId)?.value || "+52").trim();
+  const num = (document.getElementById(phoneId)?.value || "").replace(/\D/g, "");
+  return num ? `${lada} ${num}` : "";
 }
 
 function openBetaModal() {
@@ -152,7 +156,7 @@ async function submitBetaRequest(e) {
 
   const name = document.getElementById("b-name").value.trim();
   const email = document.getElementById("b-email").value.trim().toLowerCase();
-  const phone = (document.getElementById("b-phone")?.value || "").trim();
+  const phone = buildFullPhone("b-lada", "b-phone");
   const shareFiles = Boolean(document.getElementById("b-share-files")?.checked);
   const role = document.getElementById("b-role").value;
   const mods = Array.from(document.querySelectorAll('input[name="b-mod"]:checked')).map((el) => el.value);
@@ -260,6 +264,7 @@ document.addEventListener("DOMContentLoaded", () => {
       closeLightbox();
       closeBetaModal();
       closeAcademicModal();
+      closeProModal();
       closeLegalModal();
     }
   });
@@ -274,6 +279,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("beta-form").addEventListener("submit", submitBetaRequest);
   const acadForm = document.getElementById("academic-form");
   if (acadForm) acadForm.addEventListener("submit", submitAcademicVerification);
+  const proForm = document.getElementById("pro-form");
+  if (proForm) proForm.addEventListener("submit", submitProCheckout);
 
   setShot("ert");
   updateCalculator();
@@ -335,7 +342,7 @@ async function submitAcademicVerification(e) {
 
   const name = document.getElementById("a-name").value.trim();
   const email = document.getElementById("a-email").value.trim().toLowerCase();
-  const phone = (document.getElementById("a-phone")?.value || "").trim();
+  const phone = buildFullPhone("a-lada", "a-phone");
   const inst = document.getElementById("a-inst").value.trim();
   const fileInput = document.getElementById("a-file");
   const file = fileInput && fileInput.files ? fileInput.files[0] : null;
@@ -413,4 +420,64 @@ async function submitAcademicVerification(e) {
     btn.disabled = false;
     btn.textContent = "Enviar credencial para validación";
   }
+}
+
+function openProModal() {
+  const sum = document.getElementById("pro-plan-summary");
+  if (sum) {
+    sum.textContent =
+      currentBillingMode === "monthly"
+        ? "Plan seleccionado: GeoWolf Pro Mensual ($99 USD / mes)"
+        : "Plan seleccionado: GeoWolf Pro Anual ($799 USD / año — ahorra 33%)";
+  }
+  const el = document.getElementById("pro-modal");
+  if (el) el.classList.add("open");
+}
+
+function closeProModal() {
+  const el = document.getElementById("pro-modal");
+  if (el) el.classList.remove("open");
+}
+
+async function submitProCheckout(e) {
+  e.preventDefault();
+  const cfg = window.GEOWOLF_CONFIG || {};
+  const sbUrl = (cfg.supabaseUrl || "https://asscdubjypvvfktmunki.supabase.co").replace(/\/$/, "");
+  const sbKey = cfg.supabaseAnonKey || "sb_publishable_q0hL1GSSr0wnEBT0bhHC3g_Ja5j2Q5Q";
+
+  const name = document.getElementById("p-name").value.trim();
+  const email = document.getElementById("p-email").value.trim().toLowerCase();
+  const phone = buildFullPhone("p-lada", "p-phone");
+  const company = (document.getElementById("p-company")?.value || "").trim();
+  const btn = document.getElementById("pro-submit-btn");
+
+  btn.disabled = true;
+  btn.textContent = "Redirigiendo a Stripe…";
+
+  try {
+    await fetch(`${sbUrl}/rest/v1/pro_leads`, {
+      method: "POST",
+      headers: {
+        apikey: sbKey,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify({
+        full_name: name,
+        email,
+        phone,
+        company,
+        billing_cycle: currentBillingMode,
+      }),
+    });
+  } catch {
+    // No bloquear el pago si falla el registro de lead
+  }
+
+  const baseUrl =
+    currentBillingMode === "monthly"
+      ? cfg.checkoutProMonthly || "https://buy.stripe.com/fZucN7gHT1Dogpf2jg7kc04"
+      : cfg.checkoutProYearly || "https://buy.stripe.com/00w00lajv3Lwb4V2jg7kc05";
+  const sep = baseUrl.includes("?") ? "&" : "?";
+  window.location.href = `${baseUrl}${sep}prefilled_email=${encodeURIComponent(email)}`;
 }
