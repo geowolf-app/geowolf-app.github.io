@@ -375,6 +375,7 @@
           <div class="card-meta">
             Perfil: ${esc(r.role)}<br/>
             Módulos: ${esc(r.modules || "Todos")}<br/>
+            Envío auto. archivos Drive: <b>${r.share_files_consent ? "Autorizado ✓" : "No"}</b><br/>
             Fecha: ${fmtDate(r.created_at)}
           </div>
           <div class="card-actions">

@@ -153,6 +153,7 @@ async function submitBetaRequest(e) {
   const name = document.getElementById("b-name").value.trim();
   const email = document.getElementById("b-email").value.trim().toLowerCase();
   const phone = (document.getElementById("b-phone")?.value || "").trim();
+  const shareFiles = Boolean(document.getElementById("b-share-files")?.checked);
   const role = document.getElementById("b-role").value;
   const mods = Array.from(document.querySelectorAll('input[name="b-mod"]:checked')).map((el) => el.value);
   const modStr = mods.join(", ") || "Todos";
@@ -182,6 +183,7 @@ async function submitBetaRequest(e) {
         role,
         modules: modStr,
         committed: true,
+        share_files_consent: shareFiles,
         status: "pending",
       }),
     });
@@ -191,7 +193,12 @@ async function submitBetaRequest(e) {
     fetch(`${sbUrl}/functions/v1/public-notify`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ kind: "beta", name, email, extra: `Tel: ${phone || "—"} · ${role} · ${modStr}` }),
+      body: JSON.stringify({
+        kind: "beta",
+        name,
+        email,
+        extra: `Tel: ${phone || "—"} · ${role} · Drive auto: ${shareFiles ? "Sí" : "No"}`,
+      }),
     }).catch(() => {});
 
     st.style.color = "#15803d";
