@@ -20,13 +20,13 @@ const SHOTS = {
     ],
   },
   word: {
-    img: "assets/screenshots/07_word_apa_report.jpg?v=9",
-    title: "Láminas Técnicas y Reporte Word APA 7 Marca Blanca",
-    desc: "Figuras editoriales listas para entregar al cliente: Diagrama de Vallas 3D con brújula HUD, barra de escala y simbología interpretativa + Mapas Territoriales 2D sobre fondo blanco con escala UTM y personalización Marca Blanca.",
+    img: "assets/screenshots/07_word_apa_report.jpg?v=10",
+    title: "Informe Técnico Word (.docx) en Norma APA 7",
+    desc: "Documento editable listo para entregar al cliente o tesis: control de calidad estadístico, tablas de parámetros de inversión, figuras de resistividad y cargabilidad IP a 300–450 DPI, estratigrafía probable y referencias bibliográficas.",
     specs: [
       ["Formato", "Word .docx + PDF (APA 7)"],
       ["Marca Blanca", "Tu logotipo, consultora y cédula"],
-      ["Calidad", "Figuras vectoriales 300–450 DPI"],
+      ["Edición", "100% editable en Microsoft Word"],
     ],
   },
   report: {
