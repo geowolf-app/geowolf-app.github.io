@@ -461,6 +461,11 @@
             <div class="card-top">
               <div>
                 <div class="card-title">${esc(m.email)}</div>
+                <div class="card-sub">
+                  Reportes exportados: <b>${Number(m.reports_exported || 0)}</b>
+                  ${m.last_machine_id ? ` · PC: <code>${esc(String(m.last_machine_id).slice(0, 10))}</code>` : ""}
+                  ${m.refund_used ? ` · <span style="color:#F87171;font-weight:700;">⚠ Reembolso previo</span>` : ""}
+                </div>
                 <div class="card-sub">Actualizado: ${fmtDate(m.updated_at)}</div>
               </div>
               <div style="display:flex; gap:5px;">

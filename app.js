@@ -296,8 +296,9 @@ const LEGAL_TEXTS = {
   },
   refund: {
     title: "Política de Reembolso — GeoWolf",
-    html: `<p><b>Garantía de 14 días:</b> Si adquieres una suscripción de GeoWolf (Académico o Pro) y el software no cumple tus expectativas técnicas, puedes solicitar el reembolso total de tu primer pago dentro de los primeros <b>14 días naturales</b> escribiendo a nuestro correo de soporte con el correo de tu compra.</p>
-<p><b>Renovaciones:</b> Puedes cancelar tu suscripción antes de la fecha de renovación directamente desde tu enlace de gestión de suscripción para evitar cargos futuros.</p>`,
+    html: `<p><b>1. Garantía en primera suscripción (14 días):</b> Si es tu primera compra en GeoWolf (Académico o Pro) y el software presenta incompatibilidad técnica comprobable o no cumple lo descrito, puedes solicitar evaluación de reembolso dentro de los primeros <b>14 días naturales</b> escribiendo a soporte.</p>
+<p><b>2. Condiciones anti-abuso (software profesional):</b> La garantía aplica <b>una sola vez por persona, cuenta o equipo (Machine ID)</b> y <b>no procede</b> si ya se generó uso comercial entregable (exportación de reportes Word APA 7, PDF, AutoCAD DXF o GeoTIFF), ni en renovaciones o segundas suscripciones.</p>
+<p><b>3. Cancelación sin penalizaciones:</b> Puedes cancelar la renovación automática en cualquier momento antes de tu siguiente fecha de cobro desde tu portal de cliente.</p>`,
   },
 };
 
