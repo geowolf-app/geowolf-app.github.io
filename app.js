@@ -1,6 +1,6 @@
 const SHOTS = {
   ert: {
-    img: "assets/screenshots/02_ert_inversion.png?v=11",
+    img: "assets/screenshots/02_ert_inversion.png?v=12",
     title: "Geoeléctrica 2D / 4D (ERT · IP · SEV)",
     desc: "Inversión 2.5D Q1 FEM con Jacobiano adjunto exacto, topografía real, índice DOI de Oldenburg & Li, Polarización Inducida (IP), monitoreo Time-Lapse 4D y lectura directa de ABEM (.ohm), IRIS Syscal y Res2DInv (.dat).",
     specs: [
@@ -10,7 +10,7 @@ const SHOTS = {
     ],
   },
   territorial: {
-    img: "assets/screenshots/08_territorial_3d.png?v=11",
+    img: "assets/screenshots/08_territorial_3d.png?v=12",
     title: "Integración Territorial 2D / 3D Multi-Proyecto",
     desc: "Combina proyectos de distintos métodos en una sola malla UTM con simbología interpretativa en vivo, curvas de nivel topográficas (m s.n.m.), Superficie 3D sobre relieve real, exportación GeoTIFF para QGIS y reporte integrado.",
     specs: [
@@ -20,7 +20,7 @@ const SHOTS = {
     ],
   },
   word: {
-    img: "assets/screenshots/07_word_apa_report.jpg?v=11",
+    img: "assets/screenshots/07_word_apa_report.jpg?v=12",
     title: "Informe Técnico Word (.docx) en Norma APA 7",
     desc: "Documento editable listo para entregar al cliente o tesis: control de calidad estadístico, tablas de parámetros de inversión, figuras de resistividad y cargabilidad IP a 300–450 DPI, estratigrafía probable y referencias bibliográficas.",
     specs: [
@@ -30,7 +30,7 @@ const SHOTS = {
     ],
   },
   report: {
-    img: "assets/screenshots/03_ert_reporte_apa.png?v=11",
+    img: "assets/screenshots/03_ert_reporte_apa.png?v=12",
     title: "Interpretación, Maqueta Geológica y Reporte APA 7",
     desc: "Genera secciones interpretadas con cartografía geológica integrada, litología editable por el ingeniero, recomendación analítica de perforación y exportación directa a Word (.docx), PDF, AutoCAD (.dxf) y Google Earth (.kml).",
     specs: [
@@ -40,7 +40,7 @@ const SHOTS = {
     ],
   },
   gpr: {
-    img: "assets/screenshots/04_gpr_bscan.png?v=11",
+    img: "assets/screenshots/04_gpr_bscan.png?v=12",
     title: "Georradar GPR 2D / 3D (v(x,z) y C-Scan)",
     desc: "Cadena DSP completa (Dewow, Background Removal, Time-0, ganancia SEC/AGC), calibración de hipérbolas, detección de horizontes por coherencia lateral, migración Stolt / Kirchhoff v(x,z) y cubos C-Scan 3D.",
     specs: [
@@ -50,7 +50,7 @@ const SHOTS = {
     ],
   },
   hv: {
-    img: "assets/screenshots/05_hv_nakamura.png?v=11",
+    img: "assets/screenshots/05_hv_nakamura.png?v=12",
     title: "Sísmica Pasiva H/V Nakamura (SESAME 2004)",
     desc: "Lectura nativa de registros triaxiales MiniSEED (.mseed) y SAF, rechazo automático de transitorios STA/LTA, suavizado Konno-Ohmachi, evaluación de los 6 criterios SESAME y mapa direccional azimutal 0°–180°.",
     specs: [
@@ -60,7 +60,7 @@ const SHOTS = {
     ],
   },
   potentials: {
-    img: "assets/screenshots/06_potenciales_2d.png?v=11",
+    img: "assets/screenshots/06_potenciales_2d.png?v=12",
     title: "Gravimetría y Magnetometría 2D (FFT + Talwani)",
     desc: "Reducciones completas de campo (WGS84, Aire Libre, Bouguer, deriva), RTP, Señal Analítica, Derivada Vertical 1VD, Deconvolución de Euler 2D, modelado poligonal Talwani (1959) e inversión 2D regularizada.",
     specs: [
@@ -70,7 +70,7 @@ const SHOTS = {
     ],
   },
   hub: {
-    img: "assets/screenshots/01_hub_suites.png?v=11",
+    img: "assets/screenshots/01_hub_suites.png?v=12",
     title: "Un solo espacio de trabajo para tus 6 módulos",
     desc: "Abre múltiples proyectos en pestañas adaptativas, integra estudios multimétodo en el módulo Territorial 3D, alterna entre Modo Inteligente y Experto y trabaja en Español o Inglés al instante.",
     specs: [
