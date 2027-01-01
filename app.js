@@ -1,6 +1,6 @@
 const SHOTS = {
   ert: {
-    img: "assets/screenshots/02_ert_inversion.png?v=8",
+    img: "assets/screenshots/02_ert_inversion.png?v=9",
     title: "Geoeléctrica 2D / 4D (ERT · IP · SEV)",
     desc: "Inversión 2.5D Q1 FEM con Jacobiano adjunto exacto, topografía real, índice DOI de Oldenburg & Li, Polarización Inducida (IP), monitoreo Time-Lapse 4D y lectura directa de ABEM (.ohm), IRIS Syscal y Res2DInv (.dat).",
     specs: [
@@ -10,7 +10,7 @@ const SHOTS = {
     ],
   },
   territorial: {
-    img: "assets/screenshots/08_territorial_3d.png?v=8",
+    img: "assets/screenshots/08_territorial_3d.png?v=9",
     title: "Integración Territorial 2D / 3D Multi-Proyecto",
     desc: "Combina proyectos de distintos métodos en una sola malla UTM con simbología interpretativa en vivo, curvas de nivel topográficas (m s.n.m.), Superficie 3D sobre relieve real, exportación GeoTIFF para QGIS y reporte integrado.",
     specs: [
@@ -20,7 +20,7 @@ const SHOTS = {
     ],
   },
   word: {
-    img: "assets/screenshots/07_word_apa_report.jpg?v=8",
+    img: "assets/screenshots/07_word_apa_report.jpg?v=9",
     title: "Láminas Técnicas y Reporte Word APA 7 Marca Blanca",
     desc: "Figuras editoriales listas para entregar al cliente: Diagrama de Vallas 3D con brújula HUD, barra de escala y simbología interpretativa + Mapas Territoriales 2D sobre fondo blanco con escala UTM y personalización Marca Blanca.",
     specs: [
