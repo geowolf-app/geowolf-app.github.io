@@ -8,9 +8,9 @@
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <link rel="icon" type="image/png" sizes="64x64" href="assets/geowolf_logo.png" />
   <link rel="apple-touch-icon" href="assets/geowolf_logo.png" />
-  <link rel="stylesheet" href="styles.css?v=12" />
-  <script defer src="config.js?v=13"></script>
-  <script defer src="app.js?v=13"></script>
+  <link rel="stylesheet" href="styles.css?v=14" />
+  <script defer src="config.js?v=14"></script>
+  <script defer src="app.js?v=14"></script>
 </head>
 <body>
   <nav class="nav" id="main-nav">
@@ -216,7 +216,7 @@
           <div class="small">Costo estimado en suites tradicionales</div>
           <div class="big-old" id="calc-old">$32,000 USD</div>
           <div class="small">Con GeoWolf Pro (los 6 módulos incluidos)</div>
-          <div class="big-new">$799 USD <span style="font-size:15px;font-weight:500;color:rgba(255,255,255,0.62);">/ año</span></div>
+          <div class="big-new">$999 USD <span style="font-size:15px;font-weight:500;color:rgba(255,255,255,0.62);">/ año</span></div>
           <div class="calc-save" id="calc-save">Ahorras 98%</div>
         </div>
       </div>
@@ -231,7 +231,7 @@
         <h2>Un plan claro para cada etapa de tu trabajo.</h2>
         <p>Todas las suscripciones incluyen los seis módulos completos, actualizaciones automáticas y operación offline en campo.</p>
         <div class="billing-toggle">
-          <button class="billing-btn active" data-bill="yearly">Pago Anual (Ahorra 33%)</button>
+          <button class="billing-btn active" data-bill="yearly">Pago Anual (Ahorra 30%)</button>
           <button class="billing-btn" data-bill="monthly">Pago Mensual</button>
         </div>
       </div>
@@ -273,8 +273,8 @@
         <div class="p-card featured">
           <div class="p-tag">Precio de lanzamiento · Comercial</div>
           <h3>GeoWolf Pro</h3>
-          <div class="p-price" id="price-pro"><s style="font-size:22px;font-weight:600;color:#64748b;margin-right:8px;">$1,199</s>$799 <span>USD / año</span></div>
-          <div class="p-desc">Potencia total para consultores independientes, geofísicos, geotecnistas y despachos de ingeniería.</div>
+          <div class="p-price" id="price-pro"><s style="font-size:20px;font-weight:600;color:#64748b;margin-right:6px;">$1,199</s>$999 <span>USD / año</span></div>
+          <div class="p-desc">Potencia total para consultores independientes, geofísicos y geotecnistas.</div>
           <ul class="p-list">
             <li><b>Uso comercial completo</b> en los 6 módulos geofísicos</li>
             <li><b>Reportes Marca Blanca</b> (tu logotipo, consultora y cédula) en Word APA 7 y PDF</li>
@@ -283,8 +283,25 @@
             <li>Acceso inmediato con <b>Google o correo</b> + 30 días offline en campo sin dongles USB</li>
             <li>Actualizaciones automáticas silenciosas y soporte técnico directo</li>
           </ul>
-          <button class="btn btn-primary btn-full" id="btn-pro" type="button" onclick="openProModal()">Activar GeoWolf Pro</button>
-          <div class="p-note">Tarifa de lanzamiento (primeros 20 clientes Pro) · Cancela cuando quieras.</div>
+          <button class="btn btn-primary btn-full" id="btn-pro" type="button" onclick="openProModal('pro')">Activar GeoWolf Pro</button>
+          <div class="p-note">Tarifa de lanzamiento · Se amortiza desde tu primer estudio · Cancela cuando quieras.</div>
+        </div>
+
+        <div class="p-card">
+          <div class="p-tag">Equipos · 3 Asientos</div>
+          <h3>Despacho</h3>
+          <div class="p-price" id="price-despacho">$2,499 <span>USD / año</span></div>
+          <div class="p-desc">Para despachos de geofísica, ingeniería geotécnica, minería y constructoras.</div>
+          <ul class="p-list">
+            <li><b>Todo lo de GeoWolf Pro</b> para hasta <b>3 ingenieros / asientos</b> simultáneos</li>
+            <li><b>Marca Blanca corporativa</b> unificada para todo el despacho en Word APA 7 y PDF</li>
+            <li><b>Integración Territorial 3D</b> compartida entre brigadas de campo (.gproj)</li>
+            <li>Soporte técnico prioritario por WhatsApp y videollamada de incorporación</li>
+            <li>Prioridad en soporte de nuevos formatos de campo y mejoras solicitadas</li>
+            <li>Facturación comercial unificada y gestión centralizada de accesos</li>
+          </ul>
+          <button class="btn btn-outline btn-full" id="btn-despacho" type="button" onclick="openProModal('despacho')">Activar Plan Despacho</button>
+          <div class="p-note">Ahorra 30% en pago anual ($299/mes en mensual) · Cancela cuando quieras.</div>
         </div>
       </div>
     </div>

@@ -115,7 +115,7 @@ function updateCalculator() {
   document.querySelectorAll(".calc-check:checked").forEach((cb) => {
     oldTotal += Number(cb.dataset.price || 0);
   });
-  const gwPrice = 799;
+  const gwPrice = 999;
   document.getElementById("calc-old").textContent = `$${oldTotal.toLocaleString("en-US")} USD`;
   const savePct = oldTotal > gwPrice ? Math.round(((oldTotal - gwPrice) / oldTotal) * 100) : 0;
   document.getElementById("calc-save").textContent =
@@ -125,17 +125,21 @@ function updateCalculator() {
 }
 
 let currentBillingMode = "yearly";
+let currentCheckoutTier = "pro";
 
 function setBilling(mode) {
   currentBillingMode = mode;
   document.querySelectorAll(".billing-btn").forEach((b) => b.classList.toggle("active", b.dataset.bill === mode));
   const pAcad = document.getElementById("price-acad");
   const pPro = document.getElementById("price-pro");
+  const pDesp = document.getElementById("price-despacho");
   pAcad.innerHTML = `$99 <span>USD / semestre</span>`;
   if (mode === "monthly") {
-    pPro.innerHTML = `<s style="font-size:22px;font-weight:600;color:#64748b;margin-right:8px;">$119</s>$99 <span>USD / mes</span>`;
+    pPro.innerHTML = `$119 <span>USD / mes</span>`;
+    if (pDesp) pDesp.innerHTML = `$299 <span>USD / mes</span>`;
   } else {
-    pPro.innerHTML = `<s style="font-size:22px;font-weight:600;color:#64748b;margin-right:8px;">$1,199</s>$799 <span>USD / año</span>`;
+    pPro.innerHTML = `<s style="font-size:20px;font-weight:600;color:#64748b;margin-right:6px;">$1,199</s>$999 <span>USD / año</span>`;
+    if (pDesp) pDesp.innerHTML = `$2,499 <span>USD / año</span>`;
   }
 }
 
@@ -431,13 +435,25 @@ async function submitAcademicVerification(e) {
   }
 }
 
-function openProModal() {
+function openProModal(tier) {
+  currentCheckoutTier = tier === "despacho" ? "despacho" : "pro";
+  const titleEl = document.querySelector("#pro-modal h3");
+  if (titleEl) {
+    titleEl.textContent = currentCheckoutTier === "despacho" ? "Activar GeoWolf Despacho (3 Asientos)" : "Activar GeoWolf Pro";
+  }
   const sum = document.getElementById("pro-plan-summary");
   if (sum) {
-    sum.textContent =
-      currentBillingMode === "monthly"
-        ? "Plan seleccionado: GeoWolf Pro Mensual ($99 USD / mes · Precio de lanzamiento, lista $119)"
-        : "Plan seleccionado: GeoWolf Pro Anual ($799 USD / año · Precio de lanzamiento, lista $1,199)";
+    if (currentCheckoutTier === "despacho") {
+      sum.textContent =
+        currentBillingMode === "monthly"
+          ? "Plan seleccionado: GeoWolf Despacho Mensual ($299 USD / mes · 3 asientos)"
+          : "Plan seleccionado: GeoWolf Despacho Anual ($2,499 USD / año · 3 asientos, ahorra 30%)";
+    } else {
+      sum.textContent =
+        currentBillingMode === "monthly"
+          ? "Plan seleccionado: GeoWolf Pro Mensual ($119 USD / mes)"
+          : "Plan seleccionado: GeoWolf Pro Anual ($999 USD / año · Precio de lanzamiento, lista $1,199)";
+    }
   }
   const el = document.getElementById("pro-modal");
   if (el) el.classList.add("open");
@@ -476,17 +492,25 @@ async function submitProCheckout(e) {
         email,
         phone,
         company,
-        billing_cycle: currentBillingMode,
+        billing_cycle: `${currentCheckoutTier}_${currentBillingMode}`,
       }),
     });
   } catch {
     // No bloquear el pago si falla el registro de lead
   }
 
-  const baseUrl =
-    currentBillingMode === "monthly"
-      ? cfg.checkoutProMonthly || "https://buy.stripe.com/fZucN7gHT1Dogpf2jg7kc04"
-      : cfg.checkoutProYearly || "https://buy.stripe.com/00w00lajv3Lwb4V2jg7kc05";
+  let baseUrl = "";
+  if (currentCheckoutTier === "despacho") {
+    baseUrl =
+      currentBillingMode === "monthly"
+        ? cfg.checkoutDespachoMonthly || "https://buy.stripe.com/eVq6oJgHTfuea0RcXU7kc09"
+        : cfg.checkoutDespachoYearly || "https://buy.stripe.com/6oU5kFajv81Mdd31fc7kc0a";
+  } else {
+    baseUrl =
+      currentBillingMode === "monthly"
+        ? cfg.checkoutProMonthly || "https://buy.stripe.com/bJe3cxcrD3Lw3Ct4ro7kc07"
+        : cfg.checkoutProYearly || "https://buy.stripe.com/dRm00l9freqaeh7ga67kc08";
+  }
   const sep = baseUrl.includes("?") ? "&" : "?";
   window.location.href = `${baseUrl}${sep}prefilled_email=${encodeURIComponent(email)}`;
 }
