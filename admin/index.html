@@ -574,30 +574,73 @@
       renderProspects();
     }
 
+    function isEnglishProspect(p) {
+      if (String(p.region || "").toLowerCase() === "ingles") return true;
+      const loc = `${p.country || ""} ${p.city || ""}`.toLowerCase();
+      if (/\b(usa|united states|canada|uk|united kingdom|england|scotland|wales|australia|new zealand|ireland|south africa)\b/.test(loc)) {
+        return true;
+      }
+      const ph = String(p.phone || "").trim();
+      if (/^\+(1|44|61|64|353|27)\b/.test(ph)) return true;
+      return false;
+    }
+
     function buildInviteCopy(p, kind) {
-      const isEn = p.region === "ingles";
+      const isEn = isEnglishProspect(p);
       if (kind === "beta") {
         if (isEn) {
           return {
-            subject: `Invitation: 1-Month Free GeoWolf Geophysics Beta (+3 Months Pro Free)`,
-            body: `Hi ${p.name} team,\n\nWe developed GeoWolf — a native Windows desktop suite combining 6 geophysical modules in one platform (2.5D FEM ERT/IP/SEV, Seismic Refraction & MASW, GPR 2D/3D, Gravity/Magnetics, Passive H/V Nakamura, and Multi-Method 3D Territorial Integration) with automated APA 7 Word/PDF reports and QGIS/AutoCAD exports.\n\nWe'd love to invite your team to our 1-month free Beta Tester program. After sharing feedback/test feedback, you receive 3 additional months of GeoWolf Pro completely free.\n\nExplore & request Beta access here: https://geowolf-app.github.io/\n\nBest regards,\nGeoWolf Team`,
+            subject: `Technical Evaluation Invitation — GeoWolf 6-Module Geophysics Suite (30-Day Complimentary Access)`,
+            body: `Dear ${p.name} Technical Team,\n\nWe are writing to formally invite your engineering group to participate in the technical evaluation program of GeoWolf, a native Windows desktop suite integrating six geophysical modules within a single environment:\n\n• Electrical Resistivity 2.5D Q1 FEM (ERT / IP / VES / 4D Time-Lapse)\n• Active Seismic (2D Refraction Tomography + 1D/2D MASW & Vs30)\n• Ground Penetrating Radar (GPR 2D v(x,z) Migration & 3D C-Scan)\n• Gravity & Magnetics (2D FFT, Euler Deconvolution & Talwani)\n• Passive Seismic H/V Nakamura (Native MiniSEED & 6 SESAME Criteria)\n• Multi-Method 3D Territorial Integration with Topography & GeoTIFF (QGIS)\n\nSelected evaluation partners receive 30 days of complimentary full-suite access (including White-Label APA 7 Word/PDF, AutoCAD DXF & Google Earth KML exports). Upon submitting technical feedback or test observations, your team receives 3 additional months of GeoWolf Pro at no cost.\n\nPlatform overview & evaluation registration:\nhttps://geowolf-app.github.io/en/\n\nWe would also be glad to schedule a brief 15-minute technical walkthrough using one of your own field datasets.\n\nBest regards,\nTechnical Direction · GeoWolf Geophysics`,
           };
         }
         return {
-          subject: `Invitación Beta gratuita (1 mes + 3 meses Pro) — GeoWolf Suite Geofísica`,
-          body: `¡Hola equipo de ${p.name}!\n\nDesarrollamos GeoWolf, una suite geofísica nativa para Windows que integra 6 módulos en una sola plataforma (Geoeléctrica 2.5D FEM ERT/IP/SEV, Sísmica Refracción y MASW, Georradar GPR 2D/3D, Gravimetría/Magnetometría, Sísmica Pasiva H/V e Integración Territorial 3D) con reportes automáticos Word APA 7 / PDF y exportación a QGIS, AutoCAD y Google Earth.\n\nNos encantaría invitarlos a probarla GRATIS 1 mes como Beta Testers. Al comprobar su colaboración (comentarios o datos de prueba), reciben 3 meses gratis de GeoWolf Pro.\n\nPueden verla y registrarse aquí: https://geowolf-app.github.io/\n\n¡Saludos!`,
+          subject: `Invitación a Evaluación Técnica Institucional — GeoWolf Suite Geofísica (1 Mes + 3 Meses Pro)`,
+          body: `Estimado equipo técnico de ${p.name},\n\nLes extendemos una cordial invitación institucional para participar en el programa de evaluación técnica (Beta) de GeoWolf, nuestra suite geofísica nativa para Windows que integra seis módulos completos en una sola plataforma:\n\n• Geoeléctrica 2.5D Q1 FEM (ERT, Polarización Inducida IP, SEV y Time-Lapse 4D)\n• Sísmica Activa (Tomografía de Refracción 2D + MASW 1D/2D y Vs30)\n• Georradar GPR (Migración Stolt/Kirchhoff v(x,z) y C-Scan 3D)\n• Gravimetría y Magnetometría (Filtros FFT 2D, Euler y Talwani)\n• Sísmica Pasiva H/V Nakamura (Lectura MiniSEED y 6 criterios SESAME)\n• Integración Territorial 3D multimétodo con Topografía y GeoTIFF (QGIS)\n\nEl programa otorga 1 mes de acceso completo sin costo (incluye reportes automáticos Marca Blanca Word APA 7 / PDF, AutoCAD .dxf y Google Earth .kml). Al concluir y validar su retroalimentación técnica, recibirán 3 meses adicionales de GeoWolf Pro sin cargo.\n\nInformación técnica y registro:\nhttps://geowolf-app.github.io/\n\nCon gusto podemos agendar una breve demostración de 15 minutos procesando uno de sus propios archivos de campo.\n\nAtentamente,\nDirección Técnica · GeoWolf Geofísica`,
         };
       }
       if (isEn) {
         return {
-          subject: `GeoWolf — All-in-One 6-Module Geophysics Suite (Pro & Team Plans)`,
-          body: `Hi ${p.name} team,\n\nIf your team runs ERT/IP, Seismic Refraction/MASW, GPR, Gravity/Magnetics, or H/V surveys, we built GeoWolf to replace fragmented legacy software in one fast native Windows suite — with direct ABEM/Syscal/Res2DInv/SEG-2/GSSI/MALA/MiniSEED import, 3D multi-method correlation, white-label Word/PDF reports, and QGIS/AutoCAD export.\n\nGeoWolf Pro ($999/yr or $119/mo) & Team/Despacho 3-seat ($2,499/yr) are now live — 30-day offline field operation with no USB dongles.\n\nCheck it out here: https://geowolf-app.github.io/\n\nBest regards,\nGeoWolf Team`,
+          subject: `GeoWolf Geophysics Suite — Consolidate 6 Geophysical Methods into One Native Platform`,
+          body: `Dear ${p.name} Technical Team,\n\nGeoWolf is a native Windows geophysics suite engineered for consulting firms and geotechnical teams seeking to consolidate fragmented legacy software into one fast, publication-grade platform:\n\n• Direct import of ABEM (.ohm), IRIS Syscal, Res2DInv (.dat), SEG-2/Y, GSSI (.dzt), MALA (.rd3), Geosoft & MiniSEED\n• 2.5D Q1 FEM ERT/IP, Seismic Refraction & MASW, GPR 2D/3D, Gravity/Magnetics, H/V Nakamura & 3D Territorial Hub\n• Automated White-Label Word (APA 7) & PDF reports, GeoTIFF (QGIS), AutoCAD (.dxf) & KML\n• 30-day 100% offline field operation — no USB dongles required\n\nCommercial plans:\n• GeoWolf Pro (1 seat): $999 USD/year (or $119 USD/month)\n• GeoWolf Team (3 seats): $2,499 USD/year (or $299 USD/month)\n\nFull technical overview & live screenshots:\nhttps://geowolf-app.github.io/en/\n\nWould you be open to a 15-minute technical demo next week using one of your field datasets?\n\nBest regards,\nTechnical Direction · GeoWolf Geophysics`,
         };
       }
       return {
-        subject: `GeoWolf Pro / Despacho — 6 módulos geofísicos + reportes Word Marca Blanca`,
-        body: `¡Hola equipo de ${p.name}!\n\nLes compartimos GeoWolf, la suite geofísica nativa que reúne 6 módulos completos (ERT 2.5D FEM / IP / SEV, Sísmica Refracción y MASW, GPR 2D/3D, Grav/Mag, H/V Nakamura e Integración Territorial 3D) con lectura directa de ABEM, Syscal, Res2DInv, SEG-2, GSSI, MALA y MiniSEED, reportes automáticos Marca Blanca en Word APA 7 / PDF y exportación a QGIS, AutoCAD y Google Earth.\n\nContamos con plan GeoWolf Pro ($119 USD/mes o $999 USD/año) y Plan Despacho para 3 ingenieros ($299 USD/mes o $2,499 USD/año), con 30 días offline en campo sin dongles USB.\n\nConózcanla aquí: https://geowolf-app.github.io/\n\nQuedamos atentos para cualquier demo o duda.`,
+        subject: `Presentación Institucional — GeoWolf Pro y Plan Despacho (6 Módulos Geofísicos)`,
+        body: `Estimado equipo técnico de ${p.name},\n\nLes presentamos GeoWolf, la suite geofísica nativa para Windows diseñada para consultoras e ingenieros que buscan unificar en una sola plataforma moderna los 6 flujos clave de prospección:\n\n• Lectura directa de ABEM (.ohm), IRIS Syscal, Res2DInv (.dat), SEG-2/Y, GSSI (.dzt), MALA (.rd3), Geosoft y MiniSEED\n• Geoeléctrica 2.5D FEM (ERT/IP/SEV), Sísmica (Refracción/MASW), GPR 2D/3D, Grav/Mag, H/V Nakamura e Integración Territorial 3D\n• Reportes automáticos Marca Blanca (su logotipo y cédula) en Word APA 7 / PDF, GeoTIFF (QGIS), AutoCAD (.dxf) y KML\n• Operación 100 % offline en campo hasta por 30 días, sin dongles USB\n\nEsquemas comerciales vigentes:\n• GeoWolf Pro (individual): $999 USD/año (o $119 USD/mes)\n• Plan Despacho (3 asientos): $2,499 USD/año (o $299 USD/mes)\n\nFicha técnica, capturas reales y descarga:\nhttps://geowolf-app.github.io/\n\nSi les resulta de interés, con gusto coordinamos una demostración técnica de 15 minutos con datos reales de su equipo.\n\nAtentamente,\nDirección Técnica · GeoWolf Geofísica`,
       };
+    }
+
+    async function shareProspectFlyer(id, kind) {
+      const p = (stateData.prospects || []).find((x) => x.id === id);
+      if (!p) return;
+      const isEn = isEnglishProspect(p);
+      const copy = buildInviteCopy(p, kind);
+      const imgUrl = isEn ? "../assets/og_geowolf_en.png" : "../assets/og_geowolf_es.png";
+      const fileName = isEn ? "GeoWolf_Geophysics_Overview_EN.png" : "GeoWolf_Suite_Geofisica_ES.png";
+      try {
+        const resp = await fetch(imgUrl);
+        const blob = await resp.blob();
+        const file = new File([blob], fileName, { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ title: copy.subject, text: copy.body, files: [file] });
+        } else {
+          // Fallback escritorio: descargar flyer + copiar texto al portapapeles
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = fileName;
+          a.click();
+          try { await navigator.clipboard.writeText(copy.body); } catch {}
+          showToast("Flyer descargado y mensaje copiado ✓");
+        }
+        const nextStatus = kind === "beta" ? "invitado_beta" : "invitado_pro";
+        await callAdmin({ action: "update_prospect_status", id, status: nextStatus, mark_contacted: true });
+        p.status = nextStatus;
+        p.last_contacted_at = new Date().toISOString();
+        renderProspects();
+      } catch (e) {
+        if (e && e.name !== "AbortError") showToast("Usa WA o Correo para enviar con vista previa automática.");
+      }
     }
 
     async function sendProspectInvite(id, channel, kind) {
@@ -719,6 +762,8 @@
             ${p.phone ? `<button class="btn btn-primary btn-sm" onclick="sendProspectInvite('${esc(p.id)}','wa','pro')">💼 WA Pro</button>` : ""}
             ${p.email ? `<button class="btn btn-sm" onclick="sendProspectInvite('${esc(p.id)}','email','beta')">✉️ Correo Beta</button>` : ""}
             ${p.email ? `<button class="btn btn-sm" onclick="sendProspectInvite('${esc(p.id)}','email','pro')">✉️ Correo Pro</button>` : ""}
+            <button class="btn btn-sm" onclick="shareProspectFlyer('${esc(p.id)}','beta')">🖼 Flyer Beta</button>
+            <button class="btn btn-sm" onclick="shareProspectFlyer('${esc(p.id)}','pro')">🖼 Flyer Pro</button>
             ${p.website ? `<a class="btn btn-sm" href="${esc(p.website)}" target="_blank" style="text-decoration:none;">🌐 Web</a>` : ""}
           </div>
           <div style="display:flex; gap:8px; align-items:center; margin-top:10px;">

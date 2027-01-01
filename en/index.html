@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeoWolf — Next-Generation Modular Geophysics Suite</title>
+  <meta name="description" content="2.5D FEM Electrical Resistivity (ERT/IP/SEV), Active Seismic (Refraction + MASW 2D), GPR 2D/3D, Gravity/Magnetics, Passive H/V Nakamura, and Multi-Method 3D Territorial Integration in one native Windows suite." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://geowolf-app.github.io/en/" />
+  <meta property="og:title" content="GeoWolf — Next-Generation 6-Module Geophysics Suite" />
+  <meta property="og:description" content="2.5D FEM ERT/IP/VES, Active Seismic, GPR 2D/3D, Gravity/Magnetics, Passive H/V, and 3D Territorial Integration with White-Label APA 7 Word/PDF & GIS exports." />
+  <meta property="og:image" content="https://geowolf-app.github.io/assets/og_geowolf_en.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/x-icon" href="../favicon.ico" />
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/geowolf_logo.png" />
+  <link rel="apple-touch-icon" href="../assets/geowolf_logo.png" />
+  <link rel="stylesheet" href="../styles.css?v=15" />
+  <script defer src="../config.js?v=15"></script>
+  <script defer src="app.js?v=1"></script>
+</head>
+<body>
+  <nav class="nav" id="main-nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#">
+        <img src="../assets/geowolf_logo.png" alt="GeoWolf" />
+        <span>GeoWolf</span>
+      </a>
+      <div class="nav-links">
+        <a href="#interface">Live Interface</a>
+        <a href="#workflow">Technology</a>
+        <a href="#roi">ROI</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn btn-ghost-light btn-sm" href="../" title="Ver versión en Español">ES</a>
+        <button class="btn btn-ghost-light btn-sm" onclick="openBetaModal()">Beta Program</button>
+        <a class="btn btn-primary btn-sm js-download-btn" href="#">Download</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- FULL-BLEED HERO -->
+  <header class="hero-full">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="hero-scrim"></div>
+    <div class="wrap hero-content">
+      <span class="eyebrow">Modular Geophysics Suite · Native Windows</span>
+      <h1>From field acquisition to geological model, without friction.</h1>
+      <p>
+        GeoWolf brings six full geophysical modules together in one fast, accurate desktop platform:
+        2.5D FEM Electrical (ERT/IP/SEV), Active Seismic, GPR 2D/3D, Gravity/Magnetics, Passive H/V Nakamura,
+        and Multi-Method 3D Territorial Integration.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-white js-download-btn" href="#">Download GeoWolf (Windows)</a>
+        <button class="btn btn-ghost-light" onclick="openBetaModal()">Apply as Beta Tester</button>
+      </div>
+      <div class="hero-metrics">
+        <div class="hero-metric">
+          <strong>6 Modules</strong>
+          <span>5 geophysical methods + 3D Territorial Hub</span>
+        </div>
+        <div class="hero-metric">
+          <strong>2.5D Q1 FEM</strong>
+          <span>Physics-based inversion with real topography</span>
+        </div>
+        <div class="hero-metric">
+          <strong>APA 7 · GeoTIFF · DXF</strong>
+          <span>White-label reports &amp; GIS exports in minutes</span>
+        </div>
+        <div class="hero-metric">
+          <strong>Google + Offline</strong>
+          <span>1-click login &amp; 30-day offline field mode</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- LIVE SOFTWARE SHOWCASE -->
+  <section class="stage-band" id="interface">
+    <div class="wrap">
+      <div class="stage-hdr" data-reveal>
+        <div>
+          <span class="eyebrow">Real Software Screenshots</span>
+          <h2>An interface built for engineering clarity.</h2>
+        </div>
+        <p>Explore real views of GeoWolf processing field datasets in English. Click any screenshot to inspect full screen.</p>
+      </div>
+
+      <div class="stage-tabs" data-reveal data-reveal-delay="1">
+        <button class="stage-tab active" data-shot="ert">Electrical ERT 2D + IP</button>
+        <button class="stage-tab" data-shot="territorial">3D Territorial Hub</button>
+        <button class="stage-tab" data-shot="word">APA 7 Word Report</button>
+        <button class="stage-tab" data-shot="report">Interpreted Section</button>
+        <button class="stage-tab" data-shot="gpr">GPR 2D / C-Scan</button>
+        <button class="stage-tab" data-shot="hv">Passive H/V Nakamura</button>
+        <button class="stage-tab" data-shot="potentials">Gravity / Magnetics</button>
+        <button class="stage-tab" data-shot="hub">6-Module Hub</button>
+      </div>
+
+      <div class="stage-frame" data-reveal data-reveal-delay="2">
+        <div class="stage-img-wrap" id="stage-zoom-trigger">
+          <img id="stage-img" src="../assets/screenshots_en/02_ert_inversion.png?v=1" alt="GeoWolf Real Interface Screenshot" />
+          <span class="zoom-hint">Click to zoom</span>
+        </div>
+        <div class="stage-caption">
+          <div>
+            <h3 id="stage-title"></h3>
+            <p id="stage-desc"></p>
+          </div>
+          <div class="stage-specs" id="stage-specs"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDITORIAL CHAPTERS -->
+  <section class="sec" id="workflow">
+    <div class="wrap">
+      <div class="sec-hdr" data-reveal>
+        <span class="eyebrow eyebrow-dark">Engineering &amp; Workflow</span>
+        <h2>Publication-grade math, modern desktop speed.</h2>
+        <p>Every step is engineered to eliminate repetitive busywork and keep full technical control in the geophysicist's hands.</p>
+      </div>
+
+      <article class="chapter" data-reveal>
+        <div class="chapter-text">
+          <div class="chapter-num">01 / 2.5D FEM Inversion &amp; AutoTuneEngine</div>
+          <h3>Physically accurate models from the first click.</h3>
+          <p>
+            Our electrical engine solves 2.5D Q1 Finite Elements with exact adjoint Fréchet derivatives, real surface topography,
+            and Oldenburg &amp; Li Depth of Investigation (DOI). When field noise spikes, <b>AutoTuneEngine</b> flags outliers
+            and tunes regularization automatically.
+          </p>
+          <ul class="chapter-list">
+            <li>Direct import of ABEM (.ohm), IRIS Syscal, Res2DInv (.dat), and smart CSV/TXT tables</li>
+            <li>Simultaneous Resistivity, Induced Polarization (IP), and 4D Time-Lapse monitoring</li>
+            <li>Guided Smart Mode for rapid delivery + Expert Mode for full commercial solver control</li>
+          </ul>
+        </div>
+        <div class="shot-card js-lightbox" data-src="../assets/screenshots_en/02_ert_inversion.png?v=1">
+          <img src="../assets/screenshots_en/02_ert_inversion.png?v=1" alt="2D ERT Inversion in GeoWolf" loading="lazy" />
+        </div>
+      </article>
+
+      <article class="chapter reverse" data-reveal>
+        <div class="chapter-text">
+          <div class="chapter-num">02 / GPR &amp; Multi-Channel Seismic</div>
+          <h3>Coherent detection of horizons, utilities, and stratigraphy.</h3>
+          <p>
+            Process GSSI, MALA, and Sensors &amp; Software radargrams with a full DSP chain, interactive hyperbola velocity
+            calibration, lateral-coherence horizon picking, variable-velocity <i>v(x, z)</i> Stolt/Kirchhoff migration, and 3D C-Scan cubes.
+          </p>
+          <ul class="chapter-list">
+            <li>Active Seismic with Moser (1991) curved-ray tomography, 1D/2D MASW, and Vs30 / NEHRP site class</li>
+            <li>Passive H/V Nakamura with native MiniSEED (.mseed) reader and all 6 SESAME (2004) criteria</li>
+            <li>Gravity &amp; Magnetics with 2D FFT filters, Euler Deconvolution, and Talwani (1959) modeling</li>
+          </ul>
+        </div>
+        <div class="shot-card js-lightbox" data-src="../assets/screenshots_en/04_gpr_bscan.png?v=1">
+          <img src="../assets/screenshots_en/04_gpr_bscan.png?v=1" alt="GPR Processing in GeoWolf" loading="lazy" />
+        </div>
+      </article>
+
+      <article class="chapter" data-reveal>
+        <div class="chapter-text">
+          <div class="chapter-num">03 / 3D Territorial Integration &amp; White-Label Reports</div>
+          <h3>From raw field files to Word APA 7, QGIS, AutoCAD, and Google Earth.</h3>
+          <p>
+            Combine multi-method projects onto a single UTM grid inside our <b>3D Territorial Integration</b> module,
+            build convex-hull iso-value maps draped over real topography with hillshade, and export fully branded client reports
+            featuring your company logo, firm name, and professional license ID.
+          </p>
+          <ul class="chapter-list">
+            <li>Automated White-Label Word (.docx) &amp; APA 7 PDF reports with multi-angle 3D &amp; multi-depth Z snapshots</li>
+            <li>2D/3D Territorial Maps with native GeoTIFF export for QGIS / ArcGIS and live Macrostrat geology</li>
+            <li>Direct export to AutoCAD (.dxf), Google Earth (.kml), Surfer (.xyz), and 450 DPI figures</li>
+          </ul>
+        </div>
+        <div class="shot-card js-lightbox" data-src="../assets/screenshots_en/08_territorial_3d.png?v=1">
+          <img src="../assets/screenshots_en/08_territorial_3d.png?v=1" alt="3D Territorial Integration in GeoWolf" loading="lazy" />
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FIELD INTERLUDE -->
+  <section class="interlude">
+    <div class="interlude-bg"></div>
+    <div class="interlude-scrim"></div>
+    <div class="wrap interlude-inner" data-reveal>
+      <span class="eyebrow">Built for Real Fieldwork</span>
+      <h2>Work where the data is, not where the Wi-Fi is.</h2>
+      <p>
+        Sign in once with Google or email, receive silent automatic updates without reinstalling,
+        and work up to 30 days 100% offline in remote field campaigns with zero USB dongles.
+      </p>
+      <a class="btn btn-white js-download-btn" href="#">Download for Windows</a>
+    </div>
+  </section>
+
+  <!-- ROI CALCULATOR -->
+  <section class="sec sec-alt" id="roi">
+    <div class="wrap">
+      <div class="sec-hdr" data-reveal>
+        <span class="eyebrow eyebrow-dark">Return on Investment</span>
+        <h2>Six integrated modules in one subscription.</h2>
+        <p>Select the methods your team runs and compare annual software cost against legacy single-method suites.</p>
+      </div>
+      <div class="calc-card" data-reveal>
+        <div class="calc-checks">
+          <div class="calc-item"><label><input type="checkbox" class="calc-check" data-price="6500" checked /> Electrical (ERT 2D/4D + IP + 1D VES)</label><span>~$6,500 USD</span></div>
+          <div class="calc-item"><label><input type="checkbox" class="calc-check" data-price="6000" checked /> Active Seismic (2D Refraction + 1D/2D MASW)</label><span>~$6,000 USD</span></div>
+          <div class="calc-item"><label><input type="checkbox" class="calc-check" data-price="7000" checked /> Ground Penetrating Radar (GPR 2D / 3D C-Scan)</label><span>~$7,000 USD</span></div>
+          <div class="calc-item"><label><input type="checkbox" class="calc-check" data-price="11000" checked /> Gravity &amp; Magnetics (2D FFT + Talwani)</label><span>~$11,000 USD</span></div>
+          <div class="calc-item"><label><input type="checkbox" class="calc-check" data-price="1500" checked /> Passive Seismic H/V Nakamura (SESAME)</label><span>~$1,500 USD</span></div>
+        </div>
+        <div class="calc-result">
+          <div class="small">Estimated legacy multi-vendor cost</div>
+          <div class="big-old" id="calc-old">$32,000 USD</div>
+          <div class="small">With GeoWolf Pro (all 6 modules included)</div>
+          <div class="big-new">$999 USD <span style="font-size:15px;font-weight:500;color:rgba(255,255,255,0.62);">/ year</span></div>
+          <div class="calc-save" id="calc-save">Save 97%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="sec" id="pricing">
+    <div class="wrap">
+      <div class="sec-hdr" data-reveal>
+        <span class="eyebrow eyebrow-dark">Plans &amp; Pricing</span>
+        <h2>Clear pricing for every stage of your work.</h2>
+        <p>Every plan includes all six modules, automatic updates, and 30-day offline field operation.</p>
+        <div class="billing-toggle">
+          <button class="billing-btn active" data-bill="yearly">Annual Billing (Save 30%)</button>
+          <button class="billing-btn" data-bill="monthly">Monthly Billing</button>
+        </div>
+      </div>
+
+      <div class="pricing-grid" data-reveal>
+        <div class="p-card">
+          <div class="p-tag">Collaborative · 1 Month</div>
+          <h3>Beta Tester</h3>
+          <div class="p-price">$0 <span>USD · 1-month beta</span></div>
+          <div class="p-desc">Test GeoWolf free for 1 full month. Once your collaboration (bug reports, test data, feedback) is verified, receive <b>3 months of GeoWolf Pro free</b>.</div>
+          <ul class="p-list">
+            <li><b>1 full month</b> from activation across all 6 geophysical modules</li>
+            <li><b>Reward: 3 months of GeoWolf Pro free</b> upon verified collaboration</li>
+            <li><b>AutoTuneEngine</b> + smart field format importer</li>
+            <li>Word APA 7, PDF, GeoTIFF (QGIS), AutoCAD (.dxf) &amp; KML export</li>
+            <li>1-click Google login + built-in bug &amp; diagnostic reporter</li>
+          </ul>
+          <button class="btn btn-outline btn-full" onclick="openBetaModal()">Apply as Beta Tester</button>
+          <div class="p-note">1-month duration from activation · +3 months Pro free upon collaboration.</div>
+        </div>
+
+        <div class="p-card">
+          <div class="p-tag">Students &amp; Faculty</div>
+          <h3>Academic</h3>
+          <div class="p-price" id="price-acad">$99 <span>USD / semester</span></div>
+          <div class="p-desc">Built for thesis research, university labs, field camps, and geophysics coursework.</div>
+          <ul class="p-list">
+            <li>All <b>6 full modules</b> (Electrical, Seismic, GPR, Potentials, H/V &amp; 3D Territorial)</li>
+            <li><b>APA 7 formatted reports</b> with theoretical background &amp; citations</li>
+            <li>Publication-ready figures up to 450 DPI for papers and theses</li>
+            <li>15 built-in field campaigns ready for classroom and lab practice</li>
+            <li>Guided Smart Mode + full commercial Expert Mode controls</li>
+            <li>Google Sign-In and offline operation during field trips</li>
+          </ul>
+          <button class="btn btn-outline btn-full" id="btn-acad" type="button" onclick="openAcademicModal()">Verify Student ID &amp; Activate</button>
+          <div class="p-note">Billed every 6 months · Requires valid student or faculty ID.</div>
+        </div>
+
+        <div class="p-card featured">
+          <div class="p-tag">Launch Offer · Commercial</div>
+          <h3>GeoWolf Pro</h3>
+          <div class="p-price" id="price-pro"><s style="font-size:20px;font-weight:600;color:#64748b;margin-right:6px;">$1,199</s>$999 <span>USD / year</span></div>
+          <div class="p-desc">Full commercial power for independent consultants, geophysicists, and geotechnical engineers.</div>
+          <ul class="p-list">
+            <li><b>Full commercial license</b> across all 6 geophysical modules</li>
+            <li><b>White-Label Reports</b> (your logo, firm &amp; license ID) in Word APA 7 &amp; PDF</li>
+            <li><b>Multi-Method 3D Territorial Hub</b>, GeoTIFF (QGIS), 4D Time-Lapse &amp; 3D C-Scan</li>
+            <li>Direct import of <b>ABEM, IRIS Syscal, Res2DInv, SEG-2/Y, GSSI, MALA, Geosoft &amp; MiniSEED</b></li>
+            <li>Instant <b>Google or email login</b> + 30 days offline in the field with no USB dongles</li>
+            <li>Silent automatic updates and direct technical support</li>
+          </ul>
+          <button class="btn btn-primary btn-full" id="btn-pro" type="button" onclick="openProModal('pro')">Activate GeoWolf Pro</button>
+          <div class="p-note">Launch rate · Pays for itself on your first commercial survey · Cancel anytime.</div>
+        </div>
+
+        <div class="p-card">
+          <div class="p-tag">Teams · 3 Seats</div>
+          <h3>Team / Firm</h3>
+          <div class="p-price" id="price-despacho">$2,499 <span>USD / year</span></div>
+          <div class="p-desc">For geophysics consultancies, geotechnical firms, mining teams, and contractors.</div>
+          <ul class="p-list">
+            <li><b>Everything in GeoWolf Pro</b> for up to <b>3 simultaneous engineers / seats</b></li>
+            <li><b>Unified corporate White-Label</b> branding across Word APA 7 &amp; PDF deliverables</li>
+            <li><b>Shared 3D Territorial Integration</b> across field crews (.gproj)</li>
+            <li>Priority WhatsApp / email support &amp; team onboarding video call</li>
+            <li>Priority roadmap consideration for custom field formats &amp; features</li>
+            <li>Single consolidated commercial invoice &amp; centralized seat management</li>
+          </ul>
+          <button class="btn btn-outline btn-full" id="btn-despacho" type="button" onclick="openProModal('despacho')">Activate Team Plan</button>
+          <div class="p-note">Save 30% annually ($299/mo monthly) · Cancel anytime.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec sec-alt" id="faq">
+    <div class="wrap">
+      <div class="sec-hdr" data-reveal>
+        <span class="eyebrow eyebrow-dark">Frequently Asked Questions</span>
+        <h2>Straight answers before you start.</h2>
+      </div>
+      <div class="faq-list" data-reveal>
+        <details class="faq" open>
+          <summary>How does sign-in and offline fieldwork operate?</summary>
+          <p>Sign in once with your Google account or email. GeoWolf automatically validates your subscription and stores a secure local pass on your PC so you can work 100% offline in the field for up to 30 days with no USB dongles.</p>
+        </details>
+        <details class="faq">
+          <summary>Can I cancel or request a refund if it's not a fit?</summary>
+          <p>Yes. You can cancel auto-renewal anytime from your billing portal with zero penalties, and first-time subscriptions are covered by a 14-day technical guarantee.</p>
+        </details>
+        <details class="faq">
+          <summary>How does the 1-month Beta Tester program work?</summary>
+          <p>Beta membership lasts <b>1 full month (30 days)</b> from activation with full access to all 6 modules. In exchange, we ask for active testing, bug reports, or sample data; once your collaboration is verified, you receive <b>3 months of GeoWolf Pro completely free</b>.</p>
+        </details>
+        <details class="faq">
+          <summary>Which field instruments and GIS/CAD tools are supported?</summary>
+          <p>GeoWolf natively reads Res2DInv (.dat), ABEM (.ohm), IRIS Syscal (Prosys II .txt/.csv), SEG-2/SEG-Y, GSSI (.dzt), MALA (.rd3/.cor), Sensors &amp; Software (.dt1), Geosoft (.xyz) and MiniSEED (.mseed), plus CSV/TXT tables. It exports to Word APA 7, PDF, GeoTIFF for QGIS, AutoCAD (.dxf), and Google Earth (.kml).</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+      <span>GeoWolf · Modular Geophysics Suite · Built for engineers and geoscientists.</span>
+      <span style="display:flex; flex-wrap:wrap; gap:16px; font-size:13px;">
+        <a href="../" style="color:inherit; text-decoration:underline;">Español</a>
+        <a href="#" onclick="openLegalModal('terms'); return false;" style="color:inherit; text-decoration:underline;">Terms of Service</a>
+        <a href="#" onclick="openLegalModal('privacy'); return false;" style="color:inherit; text-decoration:underline;">Privacy</a>
+        <a href="#" onclick="openLegalModal('refund'); return false;" style="color:inherit; text-decoration:underline;">Refund Policy</a>
+        <a id="footer-contact-link" href="mailto:contacto@geowolf.io" style="color:inherit; text-decoration:underline;">Support</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- LEGAL MODAL -->
+  <div class="modal-bg" id="legal-modal" onclick="if(event.target===this) closeLegalModal()">
+    <div class="modal">
+      <h3 id="legal-title">Legal Information</h3>
+      <div id="legal-body" style="font-size:14px; line-height:1.6; color:#334155; max-height:60vh; overflow-y:auto; margin:12px 0;"></div>
+      <div style="display:flex; justify-content:flex-end; margin-top:14px;">
+        <button type="button" class="btn btn-primary btn-sm" onclick="closeLegalModal()">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="GeoWolf Full Screen View" />
+  </div>
+
+  <!-- BETA TESTER MODAL -->
+  <div class="modal-bg" id="beta-modal" onclick="if(event.target===this) closeBetaModal()">
+    <div class="modal">
+      <h3>Beta Tester Application</h3>
+      <p>Get <b>1 full month of free access</b> from activation. Once your collaboration (bug reports, test files, feedback) is verified, you receive <b>3 months of GeoWolf Pro free</b>.</p>
+      <form id="beta-form">
+        <div class="field">
+          <label for="b-name">Full name *</label>
+          <input id="b-name" required placeholder="e.g. Dr. Sarah Miller" />
+        </div>
+        <div class="field">
+          <label for="b-email">Email address *</label>
+          <input id="b-email" type="email" required placeholder="sarah@geophysics.com" />
+        </div>
+        <div class="field">
+          <label for="b-phone">Phone / WhatsApp *</label>
+          <div style="display:flex; gap:8px;">
+            <select id="b-lada" style="width:124px; flex-shrink:0;">
+              <option value="+1" selected>US/CA +1</option>
+              <option value="+44">UK +44</option>
+              <option value="+61">AU +61</option>
+              <option value="+64">NZ +64</option>
+              <option value="+52">MX +52</option>
+              <option value="+34">ES +34</option>
+              <option value="+57">CO +57</option>
+              <option value="+51">PE +51</option>
+              <option value="+56">CL +56</option>
+              <option value="+54">AR +54</option>
+              <option value="+49">DE +49</option>
+              <option value="+33">FR +33</option>
+            </select>
+            <input id="b-phone" type="tel" required placeholder="555 123 4567" style="flex:1;" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="b-role">Professional role *</label>
+          <select id="b-role">
+            <option>Geophysical / Geotechnical Consultant</option>
+            <option>Geologist / Hydrogeologist</option>
+            <option>University Professor / Researcher</option>
+            <option>Graduate / Undergraduate Student</option>
+            <option>Mining / Construction Company</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Which modules do you plan to test?</label>
+          <div class="methods-checks">
+            <label><input type="checkbox" name="b-mod" value="Electrical (ERT/IP/SEV)" checked /> Electrical (ERT/SEV)</label>
+            <label><input type="checkbox" name="b-mod" value="Seismic (SRT/MASW)" /> Seismic (SRT/MASW)</label>
+            <label><input type="checkbox" name="b-mod" value="GPR" /> GPR 2D/3D</label>
+            <label><input type="checkbox" name="b-mod" value="Gravity/Magnetics" /> Gravity/Mag</label>
+            <label><input type="checkbox" name="b-mod" value="Passive H/V" /> Passive H/V</label>
+            <label><input type="checkbox" name="b-mod" value="3D Territorial" /> 3D Territorial</label>
+          </div>
+        </div>
+
+        <div class="commitment-box">
+          <label for="b-commit">
+            <input type="checkbox" id="b-commit" required />
+            <span>
+              <b>Beta Tester Commitment (required):</b> I understand Beta access lasts <b>1 month from activation</b> and I agree to actively share bug reports, test datasets, or feedback. Upon verified collaboration, I will receive <b>3 months of GeoWolf Pro free</b>.
+            </span>
+          </label>
+        </div>
+
+        <div class="commitment-box" style="margin-top:8px; background:rgba(2,132,199,0.06); border-color:rgba(2,132,199,0.28);">
+          <label for="b-share-files">
+            <input type="checkbox" id="b-share-files" checked />
+            <span>
+              <b>Automatic diagnostic file upload (optional):</b> I authorize GeoWolf to send a copy of test files processed during the Beta to the dev team's private Google Drive solely to debug formats and improve accuracy. Can be disabled anytime in Settings.
+            </span>
+          </label>
+        </div>
+
+        <div id="beta-status" style="font-size:13px; color:#15803d; margin-top:8px; display:none;"></div>
+
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeBetaModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="beta-submit-btn">Accept &amp; Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ACADEMIC MODAL -->
+  <div class="modal-bg" id="academic-modal" onclick="if(event.target===this) closeAcademicModal()">
+    <div class="modal">
+      <h3>Academic Plan Verification</h3>
+      <p>To protect our educational pricing (<b>$99 USD / semester</b>), upload a clear photo of your valid <b>student or faculty ID</b>. Once verified, you will receive your private activation link.</p>
+      <form id="academic-form">
+        <div class="field">
+          <label for="a-name">Full name *</label>
+          <input id="a-name" required placeholder="e.g. Alex Johnson" />
+        </div>
+        <div class="field">
+          <label for="a-email">Email address (used in GeoWolf) *</label>
+          <input id="a-email" type="email" required placeholder="alex@university.edu" />
+        </div>
+        <div class="field">
+          <label for="a-phone">Phone / WhatsApp *</label>
+          <div style="display:flex; gap:8px;">
+            <select id="a-lada" style="width:124px; flex-shrink:0;">
+              <option value="+1" selected>US/CA +1</option>
+              <option value="+44">UK +44</option>
+              <option value="+61">AU +61</option>
+              <option value="+64">NZ +64</option>
+              <option value="+52">MX +52</option>
+              <option value="+34">ES +34</option>
+              <option value="+57">CO +57</option>
+              <option value="+51">PE +51</option>
+              <option value="+56">CL +56</option>
+            </select>
+            <input id="a-phone" type="tel" required placeholder="555 123 4567" style="flex:1;" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="a-inst">University / Institution *</label>
+          <input id="a-inst" required placeholder="e.g. Colorado School of Mines · UBC · Imperial..." />
+        </div>
+        <div class="field">
+          <label for="a-file">Valid student/faculty ID photo (JPG, PNG or PDF, max 5 MB) *</label>
+          <input id="a-file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required />
+        </div>
+        <div id="academic-status" style="font-size:13px; margin-top:8px; display:none;"></div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeAcademicModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="academic-submit-btn">Submit ID for Verification</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- PRO / TEAM PRE-CHECKOUT MODAL -->
+  <div class="modal-bg" id="pro-modal" onclick="if(event.target===this) closeProModal()">
+    <div class="modal">
+      <h3>Activate GeoWolf Pro</h3>
+      <p>Enter the <b>same email (Google or work)</b> you will use to sign in to GeoWolf. Once Stripe checkout finishes, your subscription activates automatically.</p>
+      <form id="pro-form">
+        <div class="field">
+          <label for="p-name">Full name *</label>
+          <input id="p-name" required placeholder="e.g. John Carter, P.Geo." />
+        </div>
+        <div class="field">
+          <label for="p-email">GeoWolf account email (prefilled in Stripe) *</label>
+          <input id="p-email" type="email" required placeholder="john@geosurveys.com" />
+        </div>
+        <div class="field">
+          <label for="p-phone">Phone / WhatsApp (direct support) *</label>
+          <div style="display:flex; gap:8px;">
+            <select id="p-lada" style="width:124px; flex-shrink:0;">
+              <option value="+1" selected>US/CA +1</option>
+              <option value="+44">UK +44</option>
+              <option value="+61">AU +61</option>
+              <option value="+64">NZ +64</option>
+              <option value="+52">MX +52</option>
+              <option value="+34">ES +34</option>
+              <option value="+57">CO +57</option>
+              <option value="+51">PE +51</option>
+              <option value="+56">CL +56</option>
+            </select>
+            <input id="p-phone" type="tel" required placeholder="555 123 4567" style="flex:1;" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="p-company">Company / Consultancy (optional)</label>
+          <input id="p-company" placeholder="e.g. TerraGeo Consulting LLC" />
+        </div>
+        <div id="pro-plan-summary" style="font-size:13px; color:#0284c7; font-weight:600; margin-top:6px;"></div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="closeProModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="pro-submit-btn">Continue to Secure Stripe Checkout →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
